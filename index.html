@@ -609,7 +609,7 @@
                                         <span>น้ำหนักรวม (${totalWeight.toLocaleString()} กก.)</span>
                                         <span className="text-orange-500 font-semibold">+ ค่าส่ง ฿${shippingCost.toLocaleString()}</span>
                                     </div>
-                                    <div className="text-[10px] text-gray-300 text-right">(1-5กก: 40฿ · 15-39กก: 150฿ · 40กก+: 400฿)</div>
+                                    <div className="text-[10px] text-gray-400 text-right">(1-5กก: 40฿ · 6-39กก: 150฿ · 40กก+: 400฿)</div>
                                     <div className="flex justify-between items-end pt-2.5 mt-1.5 border-t-2 border-dashed border-green-300">
                                         <span className="text-gray-700 font-bold">ยอดชำระสุทธิ</span>
                                         <span className="text-2xl font-extrabold price-grad">฿${totalAmount.toLocaleString()}</span>
@@ -630,6 +630,275 @@
             `;
         };
 
+        const getCarrierTrackUrl = (carrier, trackingNo) => {
+            const c = String(carrier || '');
+            const t = encodeURIComponent(String(trackingNo || '').trim());
+            if (!t) return '';
+            if (c.includes('ไปรษณีย์ไทย')) return `https://track.thailandpost.co.th/?trackNumber=${t}`;
+            if (c.includes('Flash')) return `https://www.flashexpress.co.th/fle/tracking?se=${t}`;
+            if (c.includes('J&T')) return `https://www.jtexpress.co.th/service/track?bills=${t}`;
+            if (c.includes('KEX') || c.includes('Kerry')) return `https://th.kex-express.com/th/track/?track=${t}`;
+            if (c.includes('SPX')) return `https://spx.co.th/track?${t}`;
+            return `https://track.thailandpost.co.th/?trackNumber=${t}`;
+        };
+
+        const formatThaiDateTime = (dateStr) => {
+            if (!dateStr) return '-';
+            const d = new Date(dateStr);
+            if (isNaN(d.getTime())) return String(dateStr);
+            return d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' })
+                + ' ' + d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+        };
+
+        const copyTextSafe = (text, onDone) => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(onDone).catch(() => {
+                    const ta = document.createElement('textarea');
+                    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                    document.body.appendChild(ta); ta.select();
+                    try { document.execCommand('copy'); onDone(); } catch (_) {}
+                    ta.remove();
+                });
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); onDone(); } catch (_) {}
+                ta.remove();
+            }
+        };
+
+        const TrackingModal = ({ onClose, initialQuery = '' }) => {
+            const [query, setQuery] = useState(initialQuery);
+            const [searching, setSearching] = useState(false);
+            const [searched, setSearched] = useState(false);
+            const [error, setError] = useState('');
+            const [orders, setOrders] = useState([]);
+            const [copiedId, setCopiedId] = useState('');
+
+            const runSearch = (qVal) => {
+                const trimmed = String(qVal || '').trim();
+                if (!trimmed) {
+                    setError('กรุณากรอกเบอร์โทรศัพท์ (10 หลัก) หรือรหัสคำสั่งซื้อ');
+                    return;
+                }
+                setError('');
+                setSearching(true);
+                setSearched(true);
+
+                fetch(API_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ action: 'trackOrder', query: trimmed })
+                })
+                .then(res => res.json())
+                .then(res => {
+                    if (res && res.error) {
+                        if (String(res.error).includes('ไม่พบคำสั่ง Action')) {
+                            setError('ระบบตรวจสอบสถานะกำลังอัปเดต กรุณาลองใหม่ภายหลังหรือติดต่อเจ้าหน้าที่สหกรณ์');
+                        } else {
+                            setError(res.error);
+                        }
+                        setOrders([]);
+                    } else {
+                        setOrders(Array.isArray(res && res.orders) ? res.orders : []);
+                    }
+                    setSearching(false);
+                })
+                .catch(() => {
+                    setError('ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ กรุณาลองใหม่อีกครั้ง');
+                    setOrders([]);
+                    setSearching(false);
+                });
+            };
+
+            useEffect(() => {
+                if (initialQuery) runSearch(initialQuery);
+            }, [initialQuery]);
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                runSearch(query);
+            };
+
+            const getStepIndex = (status) => {
+                if (status === 'จัดส่งแล้ว') return 3;
+                if (status === 'กำลังจัดเตรียม') return 2;
+                if (status === 'รอยืนยัน') return 1;
+                return 0;
+            };
+
+            return html`
+                <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" style=${{ background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(3px)' }} onClick=${onClose}>
+                    <div className="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92dvh]" onClick=${(e) => e.stopPropagation()}>
+                        <div className="cart-head flex justify-between items-center flex-shrink-0">
+                            <h2 className="font-bold text-white flex items-center gap-2 text-base sm:text-lg">
+                                <i className="fas fa-shipping-fast"></i>
+                                ตรวจสอบสถานะและเลขพัสดุ
+                            </h2>
+                            <button onClick=${onClose} className="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center border-none cursor-pointer">
+                                <i className="fas fa-times"></i>
+                            </button>
+                        </div>
+
+                        <div className="p-4 sm:p-5 border-b border-gray-100 bg-gray-50/70 flex-shrink-0">
+                            <form onSubmit=${handleSubmit} className="flex flex-col sm:flex-row gap-2">
+                                <div className="relative flex-grow">
+                                    <i className="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                                    <input
+                                        type="text"
+                                        placeholder="กรอกเบอร์โทร 10 หลัก หรือ รหัส ORD-..."
+                                        value=${query}
+                                        onChange=${(e) => setQuery(e.target.value)}
+                                        className="form-field pl-10 bg-white"
+                                        autoFocus
+                                    />
+                                </div>
+                                <button type="submit" disabled=${searching} className="px-5 py-2.5 rounded-xl text-white font-bold text-sm cursor-pointer border-none flex items-center justify-center gap-2 flex-shrink-0" style=${{ background: 'var(--grad-green)', fontFamily: "'Sarabun',sans-serif" }}>
+                                    ${searching ? html`<div className="loader" style=${{ width:'16px', height:'16px' }}></div>` : html`<i className="fas fa-search"></i>`}
+                                    ค้นหา
+                                </button>
+                            </form>
+                            <p className="text-[11px] text-gray-400 mt-2 flex items-center gap-1">
+                                <i className="fas fa-shield-alt text-green-600"></i>
+                                เพื่อความปลอดภัยข้อมูลส่วนบุคคล กรุณาใช้เบอร์โทรศัพท์ที่ใช้สั่งซื้อหรือรหัสคำสั่งซื้อ
+                            </p>
+                        </div>
+
+                        <div className="p-4 sm:p-5 overflow-y-auto flex-grow space-y-4">
+                            ${error && html`
+                                <div className="bg-red-50 border border-red-200 text-red-600 rounded-2xl p-3.5 text-sm flex items-center gap-2">
+                                    <i className="fas fa-exclamation-circle flex-shrink-0"></i>
+                                    <span>${error}</span>
+                                </div>
+                            `}
+
+                            ${searching && html`
+                                <div className="text-center py-10 text-gray-500">
+                                    <i className="fas fa-circle-notch fa-spin text-3xl text-green-600 mb-3 block"></i>
+                                    <p className="text-sm font-semibold">กำลังค้นหาข้อมูลคำสั่งซื้อ...</p>
+                                </div>
+                            `}
+
+                            ${!searching && searched && !error && orders.length === 0 && html`
+                                <div className="text-center py-10 text-gray-400">
+                                    <i className="fas fa-box-open text-4xl text-gray-200 mb-3 block"></i>
+                                    <p className="font-bold text-gray-600">ไม่พบรายการสั่งซื้อ</p>
+                                    <p className="text-xs text-gray-400 mt-1">ตรวจสอบเบอร์โทรศัพท์ (10 หลัก) หรือรหัสคำสั่งซื้อให้ถูกต้อง</p>
+                                </div>
+                            `}
+
+                            ${!searching && !searched && html`
+                                <div className="text-center py-8 text-gray-400">
+                                    <i className="fas fa-truck text-4xl text-green-200 mb-3 block"></i>
+                                    <p className="text-sm font-semibold text-gray-600">ติดตามสถานะคำสั่งซื้อและเลขพัสดุไปรษณีย์ไทย</p>
+                                    <p className="text-xs text-gray-400 mt-1">กรอกเบอร์โทรศัพท์ที่ใช้ตอนสั่งซื้อ แล้วกดปุ่ม "ค้นหา"</p>
+                                </div>
+                            `}
+
+                            ${!searching && orders.map(ord => {
+                                const step = getStepIndex(ord.status);
+                                const isCancelled = ord.status === 'ยกเลิก';
+                                const trackUrl = getCarrierTrackUrl(ord.carrier, ord.trackingNo);
+                                return html`
+                                    <div key=${ord.orderId} className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+                                        <div className="px-4 py-3 bg-gray-50 border-b border-gray-100 flex flex-wrap justify-between items-center gap-2">
+                                            <div>
+                                                <span className="font-mono font-extrabold text-green-800 text-sm">${ord.orderId}</span>
+                                                <span className="text-xs text-gray-400 ml-2">${formatThaiDateTime(ord.date)}</span>
+                                            </div>
+                                            <span className="text-xs text-gray-500">คุณ ${ord.customerName}</span>
+                                        </div>
+
+                                        <div className="p-4 space-y-3.5">
+                                            ${isCancelled ? html`
+                                                <div className="bg-red-50 border border-red-200 text-red-700 rounded-xl px-3.5 py-2.5 text-sm font-bold flex items-center gap-2">
+                                                    <i className="fas fa-times-circle"></i> คำสั่งซื้อนี้ถูกยกเลิกแล้ว
+                                                </div>
+                                            ` : html`
+                                                <div className="grid grid-cols-3 gap-2 text-center">
+                                                    <div className=${`p-2 rounded-xl border ${step >= 1 ? 'bg-green-50 border-green-300 text-green-800' : 'bg-gray-50 border-gray-200 text-gray-400'}`}>
+                                                        <i className=${`fas ${step >= 1 ? 'fa-check-circle text-green-600' : 'fa-circle text-gray-300'} block mb-1`}></i>
+                                                        <span className="text-[11px] font-bold block">1. รอยืนยัน</span>
+                                                    </div>
+                                                    <div className=${`p-2 rounded-xl border ${step >= 2 ? 'bg-blue-50 border-blue-300 text-blue-800' : 'bg-gray-50 border-gray-200 text-gray-400'}`}>
+                                                        <i className=${`fas ${step >= 2 ? 'fa-box-open text-blue-600' : 'fa-circle text-gray-300'} block mb-1`}></i>
+                                                        <span className="text-[11px] font-bold block">2. กำลังจัดเตรียม</span>
+                                                    </div>
+                                                    <div className=${`p-2 rounded-xl border ${step >= 3 ? 'bg-green-600 border-green-700 text-white' : 'bg-gray-50 border-gray-200 text-gray-400'}`}>
+                                                        <i className=${`fas ${step >= 3 ? 'fa-shipping-fast text-white' : 'fa-circle text-gray-300'} block mb-1`}></i>
+                                                        <span className="text-[11px] font-bold block">3. จัดส่งแล้ว</span>
+                                                    </div>
+                                                </div>
+                                            `}
+
+                                            ${ord.trackingNo ? html`
+                                                <div className="bg-green-50 border-2 border-green-200 rounded-2xl p-3.5 space-y-2.5">
+                                                    <div className="flex justify-between items-center text-xs">
+                                                        <span className="font-bold text-green-800 flex items-center gap-1.5">
+                                                            <i className="fas fa-truck"></i> ${ord.carrier || 'ไปรษณีย์ไทย'}
+                                                        </span>
+                                                        ${ord.shippedAt && html`
+                                                            <span className="text-gray-500">ส่งเมื่อ ${formatThaiDateTime(ord.shippedAt)}</span>
+                                                        `}
+                                                    </div>
+                                                    <div className="bg-white rounded-xl border border-green-200 px-3 py-2.5 flex items-center justify-between gap-2">
+                                                        <div>
+                                                            <p className="text-[10px] text-gray-400">เลขพัสดุ (Tracking Number)</p>
+                                                            <p className="font-mono text-lg font-extrabold text-green-900 tracking-wider select-all">${ord.trackingNo}</p>
+                                                        </div>
+                                                        <button
+                                                            type="button"
+                                                            onClick=${() => copyTextSafe(ord.trackingNo, () => {
+                                                                setCopiedId(ord.orderId);
+                                                                setTimeout(() => setCopiedId(''), 2000);
+                                                            })}
+                                                            className="px-3 py-1.5 rounded-lg bg-green-100 hover:bg-green-200 text-green-800 text-xs font-bold border-none cursor-pointer flex items-center gap-1 flex-shrink-0"
+                                                        >
+                                                            <i className=${`fas ${copiedId === ord.orderId ? 'fa-check' : 'fa-copy'}`}></i>
+                                                            ${copiedId === ord.orderId ? 'คัดลอกแล้ว' : 'คัดลอก'}
+                                                        </button>
+                                                    </div>
+                                                    ${ord.shippingNote && html`
+                                                        <p className="text-xs text-gray-600 bg-white/70 rounded-lg px-2.5 py-1.5">
+                                                            <i className="fas fa-sticky-note text-green-600 mr-1"></i> ${ord.shippingNote}
+                                                        </p>
+                                                    `}
+                                                    ${trackUrl && html`
+                                                        <a href=${trackUrl} target="_blank" rel="noopener noreferrer" className="w-full py-2.5 px-4 rounded-xl text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 no-underline shadow-sm" style=${{ background: 'var(--grad-green)', textDecoration: 'none' }}>
+                                                            <i className="fas fa-external-link-alt"></i>
+                                                            ติดตามพัสดุบนเว็บ ${ord.carrier || 'ไปรษณีย์ไทย'}
+                                                        </a>
+                                                    `}
+                                                </div>
+                                            ` : !isCancelled && html`
+                                                <div className="bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5 text-xs text-amber-800 flex items-start gap-2">
+                                                    <i className="fas fa-info-circle mt-0.5 flex-shrink-0"></i>
+                                                    <span>เจ้าหน้าที่กำลังตรวจสอบ/จัดเตรียมสินค้า เมื่อจัดส่งเรียบร้อยแล้วเลขพัสดุจะแสดงที่นี่อัตโนมัติ</span>
+                                                </div>
+                                            `}
+
+                                            <div className="bg-gray-50 rounded-xl p-3 border border-gray-100 space-y-1">
+                                                ${(ord.items || []).map((it, idx) => html`
+                                                    <div key=${idx} className="flex justify-between text-xs text-gray-700">
+                                                        <span>${it.name}</span>
+                                                        <span className="font-bold text-gray-900 ml-2">x${it.qty}</span>
+                                                    </div>
+                                                `)}
+                                                <div className="flex justify-between items-center pt-2 mt-1.5 border-t border-gray-200 text-sm">
+                                                    <span className="text-gray-500 font-semibold">ยอดรวมสุทธิ</span>
+                                                    <span className="font-extrabold text-green-700">฿${Number(ord.total || 0).toLocaleString()}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+                            })}
+                        </div>
+                    </div>
+                </div>
+            `;
+        };
+
         function App() {
             const [products, setProducts] = useState([]);
             const [loading, setLoading] = useState(true);
@@ -637,6 +906,9 @@
             const [categoryFilter, setCategoryFilter] = useState('ทั้งหมด');
             const [searchQuery, setSearchQuery] = useState('');  // ✨ NEW: Search state
             const [isCartOpen, setIsCartOpen] = useState(false);
+            const [isTrackOpen, setIsTrackOpen] = useState(false);
+            const [trackInitialQuery, setTrackInitialQuery] = useState('');
+            const [copiedOrderId, setCopiedOrderId] = useState(false);
             const [isSuccess, setIsSuccess] = useState(false);
             const [orderId, setOrderId] = useState('');
             const [memberId, setMemberId] = useState('');
@@ -793,12 +1065,26 @@
                             <p className="text-gray-500 mb-3 text-sm">ขอบคุณที่สั่งซื้อกับเรา</p>
                             <div className="bg-green-50 border-2 border-green-200 rounded-2xl p-3 mb-4">
                                 <p className="text-xs text-gray-400 mb-1">รหัสคำสั่งซื้อ</p>
-                                <p className="text-lg font-extrabold text-green-800 tracking-wide">${orderId}</p>
+                                <div className="flex items-center justify-center gap-2">
+                                    <p className="text-lg font-extrabold text-green-800 tracking-wide">${orderId}</p>
+                                    <button
+                                        onClick=${() => copyTextSafe(orderId, () => { setCopiedOrderId(true); setTimeout(() => setCopiedOrderId(false), 2000); })}
+                                        className="px-2.5 py-1 rounded-lg bg-white border border-green-300 text-green-700 text-xs font-bold cursor-pointer"
+                                    >
+                                        <i className=${`fas ${copiedOrderId ? 'fa-check' : 'fa-copy'} mr-1`}></i>
+                                        ${copiedOrderId ? 'คัดลอกแล้ว' : 'คัดลอก'}
+                                    </button>
+                                </div>
                             </div>
-                            <p className="text-xs text-gray-400 mb-5">ทีมงานจะติดต่อกลับภายใน 1-2 วันทำการ</p>
-                            <button onClick=${() => setIsSuccess(false)} className="btn-back">
-                                <i className="fas fa-home mr-2"></i>กลับหน้าหลัก
-                            </button>
+                            <p className="text-xs text-gray-500 mb-5">สามารถนำเบอร์โทรศัพท์หรือรหัสคำสั่งซื้อนี้มาตรวจสอบสถานะและเลขพัสดุได้ที่ปุ่ม "เช็คพัสดุ" ด้านบน</p>
+                            <div className="flex flex-col sm:flex-row gap-2 justify-center">
+                                <button onClick=${() => { setIsSuccess(false); setTrackInitialQuery(orderId); setIsTrackOpen(true); }} className="btn-back" style=${{ background: '#0f766e' }}>
+                                    <i className="fas fa-shipping-fast mr-2"></i>เช็คสถานะคำสั่งซื้อ
+                                </button>
+                                <button onClick=${() => setIsSuccess(false)} className="btn-back">
+                                    <i className="fas fa-home mr-2"></i>กลับหน้าหลัก
+                                </button>
+                            </div>
                         </div>
                     </div>
                 `;
@@ -826,15 +1112,21 @@
                                     <span className="text-xs text-green-200 font-medium">ชุมพลบุรี จำกัด · ระบบสั่งสินค้าออนไลน์</span>
                                 </div>
                             </div>
-                            <button onClick=${() => setIsCartOpen(true)} className="lg:hidden relative flex items-center gap-2 px-4 py-2 rounded-full text-white border border-white/30 font-semibold text-sm cursor-pointer" style=${{ fontFamily:"'Sarabun',sans-serif", background:'rgba(255,255,255,0.18)', backdropFilter:'blur(4px)', border:'1.5px solid rgba(255,255,255,0.3)' }}>
-                                <i className="fas fa-shopping-cart"></i>
-                                ตะกร้า
-                                ${cart.length > 0 && html`
-                                    <span className="bg-red-500 text-white text-[11px] min-w-[1.2rem] h-5 flex items-center justify-center rounded-full font-extrabold px-1.5 border-2 border-white" style=${{ animation:'badgePulse 1.8s ease-in-out infinite' }}>
-                                        ${cartCount}
-                                    </span>
-                                `}
-                            </button>
+                            <div className="flex items-center gap-2">
+                                <button onClick=${() => { setTrackInitialQuery(''); setIsTrackOpen(true); }} className="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full text-white font-semibold text-xs sm:text-sm cursor-pointer transition-all hover:bg-white/25" style=${{ fontFamily:"'Sarabun',sans-serif", background:'rgba(255,255,255,0.18)', backdropFilter:'blur(4px)', border:'1.5px solid rgba(255,255,255,0.35)' }}>
+                                    <i className="fas fa-shipping-fast"></i>
+                                    <span>เช็คพัสดุ</span>
+                                </button>
+                                <button onClick=${() => setIsCartOpen(true)} className="lg:hidden relative flex items-center gap-2 px-3.5 py-2 rounded-full text-white border border-white/30 font-semibold text-xs sm:text-sm cursor-pointer" style=${{ fontFamily:"'Sarabun',sans-serif", background:'rgba(255,255,255,0.18)', backdropFilter:'blur(4px)', border:'1.5px solid rgba(255,255,255,0.3)' }}>
+                                    <i className="fas fa-shopping-cart"></i>
+                                    ตะกร้า
+                                    ${cart.length > 0 && html`
+                                        <span className="bg-red-500 text-white text-[11px] min-w-[1.2rem] h-5 flex items-center justify-center rounded-full font-extrabold px-1.5 border-2 border-white" style=${{ animation:'badgePulse 1.8s ease-in-out infinite' }}>
+                                            ${cartCount}
+                                        </span>
+                                    `}
+                                </button>
+                            </div>
                         </div>
                     </header>
 
@@ -991,6 +1283,13 @@
                                 />
                             </div>
                         </div>
+                    `}
+
+                    ${isTrackOpen && html`
+                        <${TrackingModal}
+                            initialQuery=${trackInitialQuery}
+                            onClose=${() => setIsTrackOpen(false)}
+                        />
                     `}
 
                     ${cartCount > 0 && html`
