@@ -3,419 +3,407 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    
     <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' data: blob:;">
-    
-    <title>ระบบสั่งสินค้าเกษตรสหกรณ์</title>
-    
+    <title>ร้านค้าออนไลน์ — สหกรณ์การเกษตรชุมพลบุรี จำกัด</title>
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/QCRqfJmV/Green-Leaf-Minimalist-Organic-Shop-Logo-1.png">
+
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/htm@3.1.1/dist/htm.js"></script>
-    
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
-        /* ═══════════════════════════════════════════════════
-           🌿 DESIGN SYSTEM — UI PATCH v2.0
-           กฎ: ไม่แก้ Logic เดิม — เพิ่มเติม Style เท่านั้น
-        ═══════════════════════════════════════════════════ */
+        /* =========================================================
+           สหกรณ์การเกษตรชุมพลบุรี จำกัด — Storefront Design System
+           Tone: Warm Rice Heritage (A) + Grocery Speed (B) + Co-op Trust (C)
+        ========================================================= */
         :root {
-            --grad-green: linear-gradient(135deg, #166534 0%, #15803d 50%, #16a34a 100%);
-            --shadow-card: 0 4px 6px -1px rgba(0,0,0,0.06), 0 2px 4px -2px rgba(0,0,0,0.04);
-            --shadow-hover: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.05);
+            --bg-page: #FAF8F4;
+            --surface: #FFFFFF;
+            --surface-warm: #F4F1EA;
+            --border: #E6E1D6;
+            --border-strong: #D4CEC0;
+            --brand: #1B4D3E;
+            --brand-hover: #143B2F;
+            --brand-soft: #EDF5F1;
+            --gold: #A97220;
+            --gold-soft: #FDF6E8;
+            --navy: #1E3A5F;
+            --navy-soft: #F1F5FA;
+            --ink: #1F2421;
+            --muted: #616B65;
+            --danger: #B91C1C;
         }
+
+        * { box-sizing: border-box; }
 
         body {
             font-family: 'Sarabun', sans-serif;
-            background: linear-gradient(160deg, #f0fdf4 0%, #f8fafc 60%, #f0fdf4 100%);
+            background-color: var(--bg-page);
+            color: var(--ink);
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* — Scrollbar — */
-        ::-webkit-scrollbar { width: 5px; height: 5px; }
-        ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb { background: #86efac; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: #4ade80; }
+        .font-display { font-family: 'Prompt', 'Sarabun', sans-serif; }
 
-        /* — Keyframe Animations — */
-        .fade-in { animation: fadeIn 0.4s ease-out; }
-        @keyframes fadeIn   { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
-        @keyframes spin     { 0%{transform:rotate(0deg);} 100%{transform:rotate(360deg);} }
-        @keyframes badgePulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.25);} }
-        @keyframes successPop {
-            0%  { transform:scale(0) rotate(-15deg); opacity:0; }
-            60% { transform:scale(1.2) rotate(5deg);  opacity:1; }
-            100%{ transform:scale(1)  rotate(0deg);   opacity:1; }
-        }
-        @keyframes shimmer {
-            0%  { background-position:-200% center; }
-            100%{ background-position: 200% center; }
-        }
-        @keyframes skeletonWave {
-            0%  { background-position:-200px 0; }
-            100%{ background-position:calc(200px + 100%) 0; }
-        }
-        @keyframes slideUp {
-            from { opacity:0; transform:translateX(-50%) translateY(20px); }
-            to   { opacity:1; transform:translateX(-50%) translateY(0px);  }
-        }
-        @keyframes sheetUp {
-            from { transform: translateY(100%); }
-            to   { transform: translateY(0);    }
-        }
-        @keyframes backdropIn {
-            from { opacity:0; }
-            to   { opacity:1; }
-        }
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #F0ECE3; }
+        ::-webkit-scrollbar-thumb { background: #C8C1B2; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #A79F8E; }
 
-        /* — Loader Spinner — */
+        /* Subtle transitions only */
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+        @keyframes fadeSimple { from { opacity: 0; } to { opacity: 1; } }
+
         .loader {
-            border: 3px solid rgba(255,255,255,0.35);
-            border-top: 3px solid white;
+            border: 2.5px solid rgba(255,255,255,0.35);
+            border-top: 2.5px solid #FFFFFF;
             border-radius: 50%;
-            width: 20px; height: 20px;
-            animation: spin 0.8s linear infinite;
+            width: 18px;
+            height: 18px;
+            animation: spin 0.75s linear infinite;
         }
 
-        /* — Header — */
-        .app-header {
-            background: var(--grad-green);
-            box-shadow: 0 4px 20px rgba(22,101,52,0.3);
+        /* Top Co-op Trust Bar */
+        .top-bar {
+            background-color: var(--brand);
+            color: #E7F0EC;
+            font-size: 0.78rem;
         }
-        .logo-ring {
-            background: rgba(255,255,255,0.18);
-            border: 2px solid rgba(255,255,255,0.35);
+
+        /* Clean White Sticky Header */
+        .site-header {
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Search Input */
+        .search-wrap { position: relative; }
+        .search-wrap input {
+            width: 100%;
+            padding: 0.62rem 2.4rem 0.62rem 2.6rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            background-color: #FCFBF9;
+            font-family: 'Sarabun', sans-serif;
+            font-size: max(16px, 0.92rem);
+            color: var(--ink);
+            outline: none;
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+        .search-wrap input:focus {
+            background-color: #FFFFFF;
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px rgba(27, 77, 62, 0.1);
+        }
+        .search-wrap input::placeholder { color: #8C948E; }
+
+        /* Editorial Banner */
+        .coop-banner {
+            background-color: #FFFFFF;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--brand);
+            border-radius: 12px;
+        }
+
+        /* Category Tabs */
+        .cat-pill {
+            font-family: 'Prompt', 'Sarabun', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 500;
+            padding: 0.45rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background-color: #FFFFFF;
+            color: var(--muted);
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .cat-pill:hover { border-color: var(--brand); color: var(--brand); }
+        .cat-pill-active {
+            background-color: var(--brand);
+            border-color: var(--brand);
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+        .cat-pill-active:hover { color: #FFFFFF; }
+
+        /* Product Card (Tactile Supermarket + Heritage) */
+        .prod-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.18s, box-shadow 0.18s;
+        }
+        @media (hover: hover) {
+            .prod-card:hover {
+                border-color: #C5D6CE;
+                box-shadow: 0 6px 18px rgba(27, 77, 62, 0.08);
+            }
+        }
+        .prod-img-box {
+            aspect-ratio: 1 / 1;
+            background-color: #FFFFFF;
+            border-bottom: 1px solid #F1EDE5;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .prod-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.25s ease;
+        }
+        @media (hover: hover) {
+            .prod-card:hover .prod-img { transform: scale(1.03); }
+        }
+        .grayscale { filter: grayscale(100%); opacity: 0.55; }
+
+        /* Card Buttons */
+        .btn-add-card {
+            width: 100%;
+            min-height: 38px;
+            border-radius: 8px;
+            border: 1px solid var(--brand);
+            background-color: var(--brand-soft);
+            color: var(--brand);
+            font-family: 'Prompt', 'Sarabun', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: background-color 0.15s, color 0.15s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn-add-card:hover {
+            background-color: var(--brand);
+            color: #FFFFFF;
+        }
+        .btn-add-card:active { opacity: 0.9; }
+
+        .card-stepper {
+            width: 100%;
+            min-height: 38px;
+            border-radius: 8px;
+            border: 1px solid var(--brand);
+            background-color: var(--brand);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2px;
+        }
+        .card-stepper button {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            border: none;
+            background-color: rgba(255,255,255,0.16);
+            color: #FFFFFF;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            transition: background-color 0.15s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .card-stepper button:hover:not(:disabled) { background-color: rgba(255,255,255,0.28); }
+        .card-stepper button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+        /* Order Panel & Forms */
+        .order-panel {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
             border-radius: 14px;
-            box-shadow: 0 0 0 4px rgba(255,255,255,0.08);
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(31, 36, 33, 0.04);
         }
-
-        /* — Category Buttons — */
-        .cat-active  { background: var(--grad-green); color: white; box-shadow: 0 4px 12px rgba(22,101,52,0.3); border: 1.5px solid transparent; }
-        .cat-inactive{ background: #f8fafc; color: #64748b; border: 1.5px solid #e2e8f0; }
-        .cat-inactive:hover { background: #f0fdf4; color: #16a34a; border-color: #bbf7d0; }
-
-        /* — Product Card — */
-        .product-card {
-            transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
-            border-color: transparent;
-            box-shadow: var(--shadow-card);
-        }
-        .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-hover);
-            border-color: #bbf7d0;
-        }
-        @media (hover: none) {
-            /* touch devices — disable hover lift, use active tap effect instead */
-            .product-card:hover { transform: none; box-shadow: var(--shadow-card); border-color: transparent; }
-            .product-card:active { transform: scale(0.97); box-shadow: var(--shadow-card); }
-            .product-card:hover .card-overlay { opacity: 0; }
-        }
-        .product-card:hover .card-overlay     { opacity: 1; }
-        .product-card:hover .card-overlay-btn { transform: translateY(0); }
-        .product-card:hover .card-img         { transform: scale(1.08); }
-
-        .card-img {
-            width:100%; height:100%; object-fit:cover;
-            transition: transform 0.5s ease;
-        }
-        .card-overlay {
-            position: absolute; inset: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 55%);
-            opacity: 0; transition: opacity 0.3s;
-            display: flex; align-items: flex-end; justify-content: center;
-            padding-bottom: 10px;
-        }
-        .card-overlay-btn {
-            background: white; color: #16a34a;
-            border-radius: 50px; padding: 5px 16px;
-            font-size: 0.76rem; font-weight: 700;
-            display: flex; align-items: center; gap: 5px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            transform: translateY(10px); transition: transform 0.3s ease;
-        }
-
-        /* — Gradient Price Text — */
-        .price-grad {
-            background: var(--grad-green);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-weight: 800; font-size: 1.1rem;
-        }
-
-        /* — Cart Panel — */
-        .cart-head { background: var(--grad-green); padding: 1rem 1.25rem; }
-
-        /* — Form Fields — */
         .form-field {
-            width: 100%; padding: 0.6rem 0.9rem;
-            font-size: 0.875rem; font-family: 'Sarabun', sans-serif;
-            border: 1.5px solid #e2e8f0; border-radius: 10px;
-            outline: none; transition: all 0.2s; color: #1e293b;
-            /* prevent iOS zoom on focus */
-            font-size: max(16px, 0.875rem);
+            width: 100%;
+            padding: 0.62rem 0.85rem;
+            font-size: max(16px, 0.9rem);
+            font-family: 'Sarabun', sans-serif;
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+            background-color: #FFFFFF;
+            color: var(--ink);
+            outline: none;
+            transition: border-color 0.15s;
         }
         .form-field:focus {
-            border-color: #16a34a;
-            box-shadow: 0 0 0 3px rgba(22,163,74,0.12);
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px rgba(27, 77, 62, 0.1);
         }
-        .form-field::placeholder { color: #94a3b8; }
+        .form-field::placeholder { color: #949C96; }
 
-        /* — Submit Button — */
-        .btn-submit {
-            background: var(--grad-green); color: white;
-            font-family: 'Sarabun', sans-serif;
-            width: 100%; padding: 0.85rem; border-radius: 14px;
-            font-weight: 700; font-size: 1rem; border: none; cursor: pointer;
-            display: flex; align-items: center; justify-content: center; gap: 8px;
-            box-shadow: 0 4px 15px rgba(22,101,52,0.35);
-            transition: all 0.25s; position: relative; overflow: hidden;
-            /* Large tap target for mobile */
-            min-height: 52px;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .btn-submit:hover:not(:disabled) {
-            box-shadow: 0 8px 25px rgba(22,101,52,0.45);
-            transform: translateY(-2px);
-        }
-        .btn-submit:active:not(:disabled) { transform: scale(0.98); }
-        .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
-        .btn-submit::after {
-            content: ''; position: absolute; inset: 0;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
-            background-size: 200% 100%; animation: shimmer 2s infinite;
-        }
-        .btn-submit:disabled::after { display: none; }
-
-        /* — Search Box — */
-        .search-box { position: relative; }
-        .search-box input {
-            width: 100%; padding: 0.7rem 1rem 0.7rem 2.8rem;
-            border-radius: 14px; border: 1.5px solid #e2e8f0;
-            font-family: 'Sarabun', sans-serif;
-            font-size: max(16px, 0.9rem); /* prevent iOS zoom */
-            background: white; outline: none; transition: all 0.25s;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-        }
-        .search-box input:focus {
-            border-color: #16a34a;
-            box-shadow: 0 0 0 3px rgba(22,163,74,0.1), 0 1px 3px rgba(0,0,0,0.04);
-        }
-        .s-icon {
-            position: absolute; left: 0.9rem; top: 50%;
-            transform: translateY(-50%); color: #94a3b8;
-            pointer-events: none; font-size: 0.9rem;
-        }
-
-        /* — Skeleton Loader — */
-        .skeleton {
-            background: linear-gradient(90deg, #f1f5f9 25%, #e8ecf0 50%, #f1f5f9 75%);
-            background-size: 200px 100%;
-            animation: skeletonWave 1.4s infinite;
+        /* Primary Solid CTA Button */
+        .btn-primary {
+            width: 100%;
+            min-height: 48px;
+            padding: 0.75rem 1.25rem;
             border-radius: 10px;
-        }
-
-        /* — Floating Cart Button (Mobile) — */
-        .float-cart {
-            position: fixed;
-            bottom: calc(1.25rem + env(safe-area-inset-bottom));
-            left: 50%; transform: translateX(-50%);
-            background: var(--grad-green); color: white;
-            border-radius: 50px; padding: 0.75rem 1.6rem;
-            display: flex; align-items: center; gap: 10px;
-            font-weight: 700; font-size: 0.9rem; font-family: 'Sarabun', sans-serif;
-            box-shadow: 0 8px 30px rgba(22,101,52,0.45);
-            cursor: pointer; z-index: 40; border: none;
-            transition: box-shadow 0.25s, transform 0.15s;
-            animation: slideUp 0.4s ease both;
-            white-space: nowrap;
+            border: none;
+            background-color: var(--brand);
+            color: #FFFFFF;
+            font-family: 'Prompt', 'Sarabun', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.15s;
             -webkit-tap-highlight-color: transparent;
         }
-        .float-cart:active { transform: translateX(-50%) scale(0.96); }
-        .float-cart:hover  { box-shadow: 0 12px 35px rgba(22,101,52,0.55); }
-        .float-badge {
-            background: #ef4444; color: white;
-            border-radius: 50px; padding: 1px 8px;
-            font-size: 0.75rem; font-weight: 800;
-            animation: badgePulse 1.8s ease-in-out infinite;
+        .btn-primary:hover:not(:disabled) { background-color: var(--brand-hover); }
+        .btn-primary:disabled { opacity: 0.48; cursor: not-allowed; }
+
+        /* Cart Quantity Control */
+        .qty-box {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+            background-color: #FFFFFF;
+            overflow: hidden;
+        }
+        .qty-box button {
+            width: 30px;
+            height: 30px;
+            border: none;
+            background: transparent;
+            color: var(--ink);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            transition: background-color 0.15s;
+        }
+        .qty-box button:hover:not(:disabled) { background-color: var(--surface-warm); }
+        .qty-box button:disabled { color: #CBD5E1; cursor: not-allowed; }
+
+        /* Bank Payment Card (Institutional Co-op Style C) */
+        .bank-card {
+            background-color: var(--navy-soft);
+            border: 1px solid #C8D7E8;
+            border-radius: 10px;
+            padding: 14px;
         }
 
-        /* ═══════════════════════════════════════
-           📱 MOBILE BOTTOM-SHEET CART DRAWER
-        ═══════════════════════════════════════ */
+        /* Skeleton */
+        .skeleton {
+            background-color: #EDE9DF;
+            border-radius: 6px;
+        }
+
+        /* Mobile Sticky Bottom Checkout Bar */
+        .mobile-cart-bar {
+            position: fixed;
+            left: 12px;
+            right: 12px;
+            bottom: calc(12px + env(safe-area-inset-bottom));
+            z-index: 40;
+            background-color: var(--brand);
+            color: #FFFFFF;
+            border-radius: 12px;
+            padding: 0.75rem 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 8px 24px rgba(27, 77, 62, 0.3);
+            border: none;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Mobile Bottom Sheet */
         .sheet-backdrop {
-            position: fixed; inset: 0; z-index: 50;
-            background: rgba(0,0,0,0.45);
-            backdrop-filter: blur(2px);
-            animation: backdropIn 0.25s ease;
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(15, 23, 20, 0.5);
+            animation: fadeSimple 0.2s ease;
         }
         .sheet-drawer {
-            position: fixed; bottom: 0; left: 0; right: 0; z-index: 51;
-            background: white;
-            border-radius: 24px 24px 0 0;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 51;
+            background-color: var(--surface);
+            border-radius: 18px 18px 0 0;
             max-height: 92dvh;
-            display: flex; flex-direction: column;
-            animation: sheetUp 0.35s cubic-bezier(0.32,0.72,0,1);
-            box-shadow: 0 -8px 40px rgba(0,0,0,0.18);
+            display: flex;
+            flex-direction: column;
+            animation: sheetUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 -8px 30px rgba(0,0,0,0.16);
             padding-bottom: env(safe-area-inset-bottom);
         }
-        .sheet-handle {
-            width: 40px; height: 4px;
-            background: #d1d5db; border-radius: 99px;
-            margin: 10px auto 0;
-            flex-shrink: 0;
-        }
-        .sheet-header {
-            padding: 0.75rem 1rem 0.75rem;
-            display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 1px solid #f1f5f9;
-            flex-shrink: 0;
-        }
-        .sheet-body {
-            flex-grow: 1;
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-        .sheet-close-btn {
-            width: 36px; height: 36px;
-            background: #f1f5f9; border: none; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            color: #64748b; font-size: 0.9rem;
-            cursor: pointer; transition: background 0.2s;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .sheet-close-btn:hover { background: #e2e8f0; }
 
-        /* — Toast — */
-        .toast-wrap { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 100; width: max-content; max-width: calc(100vw - 2rem); }
-        .toast-err {
-            background: linear-gradient(135deg, #dc2626, #ef4444); color: white;
-            padding: 0.7rem 1.4rem; border-radius: 50px; font-weight: 600;
-            display: flex; align-items: center; gap: 8px;
-            box-shadow: 0 8px 25px rgba(220,38,38,0.4);
-            font-size: 0.88rem; white-space: nowrap;
+        /* Toast */
+        .toast-wrap {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            max-width: calc(100vw - 24px);
+            animation: fadeSimple 0.2s ease;
         }
 
-        /* — Success Page — */
-        .success-bg {
-            background: var(--grad-green);
-            min-height: 100vh; display: flex; flex-direction: column;
-            align-items: center; justify-content: center;
-            padding: 1.5rem; position: relative; overflow: hidden;
-        }
-        .success-bg::before {
-            content: ''; position: absolute;
-            width: 400px; height: 400px; border-radius: 50%;
-            background: rgba(255,255,255,0.06); top: -100px; left: -100px;
-        }
-        .success-bg::after {
-            content: ''; position: absolute;
-            width: 300px; height: 300px; border-radius: 50%;
-            background: rgba(255,255,255,0.06); bottom: -80px; right: -80px;
-        }
-        .success-card {
-            background: rgba(255,255,255,0.97); backdrop-filter: blur(20px);
-            border-radius: 24px; padding: 2.25rem 2rem;
-            max-width: 380px; width: 100%; text-align: center;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.2);
-            border: 1px solid rgba(255,255,255,0.5);
-            position: relative; z-index: 1;
-            animation: fadeIn 0.5s ease-out;
-        }
-        .success-icon {
-            font-size: 4.5rem; color: #16a34a; display: block;
-            margin-bottom: 1.25rem;
-            animation: successPop 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.1s both;
-        }
-        .btn-back {
-            background: var(--grad-green); color: white;
-            padding: 0.7rem 2rem; border-radius: 50px;
-            font-weight: 700; font-size: 0.95rem; font-family: 'Sarabun', sans-serif;
-            cursor: pointer; border: none;
-            box-shadow: 0 4px 15px rgba(22,101,52,0.35);
-            transition: all 0.25s;
-        }
-        .btn-back:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(22,101,52,0.45); }
-
-        /* — Cart Item — */
-        .cart-item {
-            display: flex; gap: 10px; padding: 10px;
-            background: #fafafa; border: 1px solid #f1f5f9;
-            border-radius: 12px; transition: background 0.2s, border-color 0.2s;
-        }
-        .cart-item:active { background: #f0fdf4; border-color: #bbf7d0; }
-        @media (hover: hover) {
-            .cart-item:hover { background: #f0fdf4; border-color: #bbf7d0; }
+        /* Footer */
+        .site-footer {
+            background-color: #163C30;
+            color: #D7E5DF;
+            border-top: 3px solid var(--gold);
         }
 
-        /* — Quantity Controls — */
-        .qty-ctrl {
-            background: #f8fafc; border: 1.5px solid #e2e8f0;
-            border-radius: 10px; padding: 2px 4px;
-            display: flex; align-items: center; gap: 4px;
-        }
-        .qty-btn {
-            width: 32px; height: 32px; display: flex;
-            align-items: center; justify-content: center;
-            border-radius: 8px; font-size: 0.65rem;
-            cursor: pointer; transition: all 0.15s; border: none;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .qty-minus { background: #fee2e2; color: #dc2626; }
-        .qty-minus:hover { background: #fca5a5; }
-        .qty-plus  { background: #dcfce7; color: #16a34a; }
-        .qty-plus:hover  { background: #bbf7d0; }
-        .qty-disabled { background: #f1f5f9; color: #cbd5e1; cursor: not-allowed; }
-
-        /* — Payment Box — */
-        .payment-box {
-            background: linear-gradient(135deg, #eff6ff, #dbeafe);
-            border: 1.5px solid #93c5fd; border-radius: 14px; padding: 14px;
-        }
-
-        /* — Footer — */
-        .app-footer {
-            background: var(--grad-green); color: rgba(255,255,255,0.8);
-            padding: 1rem 1.5rem; text-align: center; font-size: 0.78rem;
-        }
-        .grayscale { filter: grayscale(100%); }
-
-        /* ═══════════════════════════════════════
-           📱 RESPONSIVE BREAKPOINTS
-        ═══════════════════════════════════════ */
-
-        /* Extra-small phones — tighter grid images */
-        @media (max-width: 380px) {
-            .product-card .price-grad { font-size: 0.95rem; }
-        }
-
-        /* Tablet — show side-by-side layout earlier (md = 768px) */
-        @media (min-width: 768px) and (max-width: 1023px) {
-            /* On tablet, keep single column scrollable layout; 
-               cart stays as bottom sheet but we give it more width */
-            .float-cart { width: 60%; justify-content: center; }
-        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
 <body>
     <div id="root"></div>
 
     <script>
-        // ผูก React เข้ากับ HTM เพื่อให้เขียนโค้ดได้ง่ายๆ
         const html = htm.bind(React.createElement);
-        
+
         // ==========================================
-        // 🔗 ตั้งค่าการเชื่อมต่อฐานข้อมูล (API)
+        // 🔗 การเชื่อมต่อฐานข้อมูลและข้อมูลร้านสหกรณ์ฯ
         // ==========================================
-        const API_URL = "https://script.google.com/macros/s/AKfycbxsdP_i2FbLufr0Emis4Z3HLAONv0kwDIo6bj4tJVuldDgqABlYgitCNo_NlICTLJhV/exec"; 
+        const API_URL = "https://script.google.com/macros/s/AKfycbxsdP_i2FbLufr0Emis4Z3HLAONv0kwDIo6bj4tJVuldDgqABlYgitCNo_NlICTLJhV/exec";
+        const COOP_LOGO = "https://i.postimg.cc/QCRqfJmV/Green-Leaf-Minimalist-Organic-Shop-Logo-1.png";
+        const COOP_PHONE = "098-0248-343";
+        const COOP_BANK_ACC = "320-0-56448-2";
+        const COOP_ADDRESS = "501 หมู่ 1 ต.ชุมพลบุรี อ.ชุมพลบุรี จ.สุรินทร์ 32190";
 
         const { useState, useEffect, useMemo } = React;
 
         const MOCK_PRODUCTS = [
-            { id: 'P001', name: 'ตัวอย่าง: ข้าวหอมมะลิ (ระบบยังไม่เชื่อม API)', category: 'ข้าวสาร', price: 185, unit: 'ถุง', image: 'https://placehold.co/400x400/eab308/white?text=Rice+5kg', status: 'พร้อมจำหน่าย', stock: 10 },
+            { id: 'P001', name: 'ตัวอย่าง: ข้าวหอมมะลิ 5 กก. (ระบบยังไม่เชื่อม API)', category: 'ข้าวสาร', price: 195, unit: 'ถุง', image: 'https://placehold.co/400x400/f4f1ea/1b4d3e?text=Rice+5kg', status: 'พร้อมจำหน่าย', stock: 10 },
         ];
 
         const extractWeight = (name, unit, category) => {
@@ -427,207 +415,6 @@
             if (category.includes('ปุ๋ย')) return 50;
             if (category.includes('ข้าว')) return 5;
             return 1;
-        };
-
-        const CartContent = ({ 
-            cart, updateQty, removeFromCart, memberId, setMemberId, memberName, setMemberName, 
-            phoneNumber, setPhoneNumber, address, setAddress, slipImage, setSlipImage, 
-            subTotal, shippingCost, totalWeight, totalAmount, handleSubmitOrder, submitting 
-        }) => {
-
-            const handleFileChange = (e) => {
-                const file = e.target.files[0];
-                if (file) {
-                    if (file.size > 5 * 1024 * 1024) return alert('ขนาดไฟล์ใหญ่เกินไป (ต้องไม่เกิน 5MB)');
-                    const reader = new FileReader();
-                    reader.onloadend = () => setSlipImage(reader.result);
-                    reader.readAsDataURL(file);
-                }
-            };
-
-            const [qrUrl, setQrUrl] = useState('');
-            useEffect(() => {
-                if (totalAmount > 0) {
-                    if (API_URL !== "วาง_URL_WEB_APP_ตรงนี้") {
-                        fetch(API_URL, {
-                            method: 'POST',
-                            body: JSON.stringify({ action: 'getPromptPayQR', amount: totalAmount })
-                        })
-                        .then(res => res.json())
-                        .then(url => setQrUrl(url))
-                        .catch(err => console.error('QR Error:', err));
-                    } else {
-                        setQrUrl(`https://promptpay.io/0123456789012/${totalAmount}.png`);
-                    }
-                } else {
-                    setQrUrl('');
-                }
-            }, [totalAmount]);
-
-            if (cart.length === 0) {
-                return html`
-                    <div className="flex flex-col items-center justify-center h-64 text-gray-400 border-2 border-dashed border-gray-200 rounded-2xl m-4 bg-gray-50">
-                        <i className="fas fa-shopping-basket text-5xl mb-3 text-gray-200"></i>
-                        <p className="font-semibold text-gray-400">ยังไม่มีสินค้าในตะกร้า</p>
-                        <p className="text-xs text-gray-300 mt-1">คลิกสินค้าเพื่อเพิ่มลงตะกร้า</p>
-                    </div>
-                `;
-            }
-
-            return html`
-                <div className="flex flex-col h-full bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
-                    <div className="cart-head flex justify-between items-center">
-                        <h2 className="font-bold text-white flex items-center gap-2 text-base">
-                            <i className="fas fa-receipt"></i>
-                            รายการสั่งซื้อ
-                            <span className="bg-white/25 text-white text-xs px-3 py-0.5 rounded-full font-bold">
-                                ${cart.reduce((s,i)=>s+i.qty, 0)} รายการ
-                            </span>
-                        </h2>
-                    </div>
-
-                    <div className="flex-shrink-0 lg:flex-shrink overflow-y-auto p-4 space-y-2" style=${{ maxHeight: '38vh' }}>
-                        ${cart.map(item => html`
-                            <div key=${item.id} className="cart-item">
-                                <div className="rounded-xl overflow-hidden flex-shrink-0 border border-gray-100" style=${{ width:'52px', height:'52px' }}>
-                                    <img src=${item.image} className="w-full h-full object-cover" onError=${(e)=>e.target.src='https://placehold.co/100'} />
-                                </div>
-                                <div className="flex-grow flex flex-col justify-between">
-                                    <div className="flex justify-between items-start">
-                                        <div className="pr-1 flex-grow">
-                                            <h4 className="text-sm font-bold text-gray-800 line-clamp-1">${item.name}</h4>
-                                            <div className="flex items-center gap-2 mt-0.5">
-                                                <span className="text-[10px] text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded-full border border-gray-200">
-                                                    <i className="fas fa-weight-hanging mr-1"></i>${item.weight} กก.
-                                                </span>
-                                                ${item.qty >= item.stock && html`
-                                                    <span className="text-[10px] text-red-500 font-bold">(เต็มสต๊อก)</span>
-                                                `}
-                                            </div>
-                                        </div>
-                                        <button onClick=${() => removeFromCart(item.id)} className="text-gray-300 hover:text-red-400 transition-colors ml-1 bg-transparent border-none cursor-pointer text-base p-0.5">
-                                            <i className="fas fa-times"></i>
-                                        </button>
-                                    </div>
-                                    <div className="flex items-center justify-between mt-2">
-                                        <div className="qty-ctrl">
-                                            <button onClick=${() => updateQty(item.id, -1)} className="qty-btn qty-minus">
-                                                <i className="fas fa-minus"></i>
-                                            </button>
-                                            <span className="text-sm font-bold text-gray-800 min-w-[22px] text-center">${item.qty}</span>
-                                            <button 
-                                                onClick=${() => updateQty(item.id, 1)} 
-                                                disabled=${item.qty >= item.stock}
-                                                className=${`qty-btn ${item.qty >= item.stock ? 'qty-disabled' : 'qty-plus'}`}
-                                            >
-                                                <i className="fas fa-plus"></i>
-                                            </button>
-                                        </div>
-                                        <span className="font-bold text-green-700">฿${(item.price * item.qty).toLocaleString()}</span>
-                                    </div>
-                                </div>
-                            </div>
-                        `)}
-                    </div>
-
-                    <div className="p-4 bg-gray-50/80 border-t border-gray-200 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] overflow-y-auto flex-grow">
-                        <div className="space-y-3">
-
-                            <div className="bg-white p-3.5 rounded-2xl border border-gray-100 shadow-sm">
-                                <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-1.5">
-                                    <i className="fas fa-address-card text-green-500"></i> ข้อมูลจัดส่งสินค้า
-                                </h3>
-                                <div className="space-y-2">
-                                    <input type="text" placeholder="ชื่อ-สกุล (ผู้รับสินค้า) *" className="form-field" value=${memberName} onChange=${(e) => setMemberName(e.target.value)} />
-                                    <input type="text" placeholder="รหัสสมาชิก (ถ้ามี)" className="form-field" value=${memberId} onChange=${(e) => setMemberId(e.target.value)} />
-                                    <input type="tel" placeholder="เบอร์โทรศัพท์ *" className="form-field" value=${phoneNumber} onChange=${(e) => setPhoneNumber(e.target.value)} />
-                                    <textarea placeholder="ที่อยู่จัดส่งโดยละเอียด *" className="form-field resize-none h-20" value=${address} onChange=${(e) => setAddress(e.target.value)}></textarea>
-                                </div>
-                            </div>
-
-                            <div className="payment-box">
-                                <h3 className="text-xs font-bold text-blue-800 uppercase tracking-wider mb-2.5 border-b border-blue-200 pb-2 flex items-center gap-1.5">
-                                    <i className="fas fa-money-bill-wave"></i> ชำระเงิน
-                                </h3>
-                                <div className="text-sm text-gray-800 space-y-1.5">
-                                    <div className="flex justify-between items-center">
-                                        <span className="text-gray-500">ธนาคาร</span>
-                                        <span className="font-bold text-blue-700">กรุงไทย</span>
-                                    </div>
-                                    <div className="flex justify-between items-center mt-1">
-                                        <span className="text-gray-500">เลขที่บัญชี</span>
-                                        <span className="font-bold text-xl text-blue-800 tracking-wider bg-white px-2 py-0.5 rounded-lg border border-blue-100">320-0-56448-2</span>
-                                    </div>
-                                    <div className="text-xs text-gray-500 text-right mt-1 pt-1.5 border-t border-blue-200/50">
-                                        ชื่อบัญชี: <span className="font-semibold text-blue-800">สหกรณ์การเกษตรชุมพลบุรี จำกัด</span>
-                                    </div>
-                                    ${qrUrl && totalAmount > 0 && html`
-                                        <div className="mt-3 flex flex-col items-center justify-center p-3 bg-white rounded-xl border border-blue-100 shadow-sm transition-all duration-300">
-                                            <p className="text-[12px] text-blue-800 font-bold mb-2 flex items-center gap-1">
-                                                <i className="fas fa-qrcode"></i> สแกนพร้อมเพย์ (PromptPay)
-                                            </p>
-                                            <img src=${qrUrl} alt="PromptPay QR Code" className="w-32 h-32 object-contain rounded-lg border border-gray-100 p-1" />
-                                            <p className="text-[11px] text-gray-500 mt-2 font-medium">ยอดโอน: <span className="font-bold text-blue-800">฿${totalAmount.toLocaleString()}</span></p>
-                                        </div>
-                                    `}
-                                </div>
-                            </div>
-
-                            <div className="bg-white p-3.5 rounded-2xl border border-gray-100 shadow-sm">
-                                <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-1.5">
-                                    <i className="fas fa-file-invoice text-green-500"></i> หลักฐานโอนเงิน *
-                                </h3>
-                                <div className=${`relative border-2 border-dashed rounded-xl p-3 text-center cursor-pointer transition-all ${slipImage ? 'border-green-400 bg-green-50' : 'border-gray-200 hover:border-green-300 hover:bg-gray-50'}`}>
-                                    <input type="file" accept="image/*" onChange=${handleFileChange} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
-                                    ${slipImage ? html`
-                                        <div className="relative">
-                                            <p className="text-xs text-green-700 font-bold mb-2 flex items-center justify-center gap-1">
-                                                <i className="fas fa-check-circle"></i> แนบรูปเรียบร้อย
-                                            </p>
-                                            <img src=${slipImage} alt="Slip Preview" className="max-h-32 mx-auto rounded-lg shadow-sm border border-green-200" />
-                                            <button onClick=${(e)=>{e.preventDefault(); setSlipImage(null)}} className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-6 h-6 text-xs shadow-md flex items-center justify-center border-none cursor-pointer">
-                                                <i className="fas fa-times"></i>
-                                            </button>
-                                        </div>
-                                    ` : html`
-                                        <div className="text-gray-400 py-2">
-                                            <i className="fas fa-cloud-upload-alt text-3xl mb-2 text-gray-200 block"></i>
-                                            <p className="text-xs font-semibold">แตะเพื่อแนบรูปสลิป</p>
-                                            <p className="text-[10px] text-gray-300 mt-0.5">รองรับ JPG, PNG (ไม่เกิน 5MB)</p>
-                                        </div>
-                                    `}
-                                </div>
-                            </div>
-
-                            <div className="bg-green-50 border-2 border-green-200 rounded-2xl p-3.5">
-                                <div className="space-y-1.5">
-                                    <div className="flex justify-between text-sm text-gray-500">
-                                        <span>ยอดสินค้ารวม</span>
-                                        <span className="font-semibold text-gray-700">฿${subTotal.toLocaleString()}</span>
-                                    </div>
-                                    <div className="flex justify-between text-sm text-gray-500">
-                                        <span>น้ำหนักรวม (${totalWeight.toLocaleString()} กก.)</span>
-                                        <span className="text-orange-500 font-semibold">+ ค่าส่ง ฿${shippingCost.toLocaleString()}</span>
-                                    </div>
-                                    <div className="text-[10px] text-gray-400 text-right">(1-5กก: 40฿ · 6-39กก: 150฿ · 40กก+: 400฿)</div>
-                                    <div className="flex justify-between items-end pt-2.5 mt-1.5 border-t-2 border-dashed border-green-300">
-                                        <span className="text-gray-700 font-bold">ยอดชำระสุทธิ</span>
-                                        <span className="text-2xl font-extrabold price-grad">฿${totalAmount.toLocaleString()}</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-
-                    <div className="p-4 bg-white border-t border-gray-100 sticky bottom-0 z-20 shadow-[0_-10px_20px_-3px_rgba(0,0,0,0.05)]">
-                        <button onClick=${handleSubmitOrder} disabled=${submitting || !memberName || !phoneNumber || !address || !slipImage} className="btn-submit">
-                            ${submitting ? html`<div className="loader"></div>` : html`<i className="fas fa-paper-plane"></i>`}
-                            ${submitting ? 'กำลังส่งข้อมูล...' : 'ยืนยันการสั่งซื้อ'}
-                        </button>
-                    </div>
-                </div>
-            `;
         };
 
         const getCarrierTrackUrl = (carrier, trackingNo) => {
@@ -668,6 +455,415 @@
             }
         };
 
+        // ==========================================
+        // 🛒 CART & 2-STEP CHECKOUT PANEL
+        // ==========================================
+        const CartContent = ({
+            cart, updateQty, removeFromCart, memberId, setMemberId, memberName, setMemberName,
+            phoneNumber, setPhoneNumber, address, setAddress, slipImage, setSlipImage,
+            subTotal, shippingCost, totalWeight, totalAmount, handleSubmitOrder, submitting,
+            checkoutStep, setCheckoutStep, notify
+        }) => {
+            const [qrUrl, setQrUrl] = useState('');
+            const [copiedBank, setCopiedBank] = useState(false);
+
+            const handleFileChange = (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    if (file.size > 5 * 1024 * 1024) return notify('ขนาดไฟล์ใหญ่เกินไป (ต้องไม่เกิน 5MB)', 'error');
+                    const reader = new FileReader();
+                    reader.onloadend = () => setSlipImage(reader.result);
+                    reader.readAsDataURL(file);
+                }
+            };
+
+            useEffect(() => {
+                if (totalAmount > 0) {
+                    if (API_URL !== "วาง_URL_WEB_APP_ตรงนี้") {
+                        fetch(API_URL, {
+                            method: 'POST',
+                            body: JSON.stringify({ action: 'getPromptPayQR', amount: totalAmount })
+                        })
+                        .then(res => res.json())
+                        .then(url => setQrUrl(url))
+                        .catch(err => console.error('QR Error:', err));
+                    } else {
+                        setQrUrl(`https://promptpay.io/0123456789012/${totalAmount}.png`);
+                    }
+                } else {
+                    setQrUrl('');
+                }
+            }, [totalAmount]);
+
+            const itemCount = cart.reduce((s, i) => s + i.qty, 0);
+
+            if (cart.length === 0) {
+                return html`
+                    <div className="order-panel p-6 text-center">
+                        <div className="w-14 h-14 rounded-full mx-auto mb-3 flex items-center justify-center" style=${{ backgroundColor: 'var(--surface-warm)', color: 'var(--brand)' }}>
+                            <i className="fas fa-shopping-basket text-xl"></i>
+                        </div>
+                        <p className="font-display font-semibold text-gray-800 text-base">ตะกร้าสินค้าของคุณยังว่างอยู่</p>
+                        <p className="text-sm text-gray-500 mt-1">กดปุ่ม "เพิ่มลงตะกร้า" ที่สินค้าด้านซ้ายเพื่อเริ่มสั่งซื้อ</p>
+                        <div className="mt-5 pt-4 border-t border-gray-100 text-left text-xs text-gray-500 space-y-1.5">
+                            <p className="font-semibold text-gray-700"><i className="fas fa-truck mr-1.5" style=${{ color: 'var(--brand)' }}></i>อัตราค่าจัดส่งไปรษณีย์ไทย</p>
+                            <div className="flex justify-between"><span>น้ำหนัก 1 – 5 กก.</span><span className="font-semibold text-gray-700">40 บาท</span></div>
+                            <div className="flex justify-between"><span>น้ำหนัก 6 – 39 กก.</span><span className="font-semibold text-gray-700">150 บาท</span></div>
+                            <div className="flex justify-between"><span>น้ำหนัก 40 กก. ขึ้นไป</span><span className="font-semibold text-gray-700">400 บาท</span></div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Shipping tier helper hint
+            let shippingTip = '';
+            if (totalWeight <= 5) {
+                shippingTip = `น้ำหนักรวม ${totalWeight.toLocaleString()} กก. อยู่ในเรทส่งประหยัด 40 บาท`;
+            } else if (totalWeight < 40) {
+                const remain = 39 - totalWeight;
+                shippingTip = remain > 0
+                    ? `น้ำหนักรวม ${totalWeight.toLocaleString()} กก. ค่าส่งเหมา 150 บาท (เพิ่มได้อีก ${remain.toLocaleString()} กก. ค่าส่งเท่าเดิม)`
+                    : `น้ำหนักรวม ${totalWeight.toLocaleString()} กก. ค่าส่งเหมา 150 บาท`;
+            } else {
+                shippingTip = `น้ำหนักรวม ${totalWeight.toLocaleString()} กก. ค่าส่งเหมา 400 บาท`;
+            }
+
+            return html`
+                <div className="order-panel flex flex-col h-full min-h-0">
+                    <!-- Panel Header + 2-Step Switcher -->
+                    <div className="px-4 py-3.5 border-b" style=${{ borderColor: 'var(--border)', backgroundColor: '#FCFBF8' }}>
+                        <div className="flex items-center justify-between mb-2.5">
+                            <h2 className="font-display font-bold text-base flex items-center gap-2" style=${{ color: 'var(--ink)' }}>
+                                <i className="fas fa-shopping-bag" style=${{ color: 'var(--brand)' }}></i>
+                                รายการสั่งซื้อ
+                            </h2>
+                            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-md" style=${{ backgroundColor: 'var(--brand-soft)', color: 'var(--brand)' }}>
+                                ${itemCount} ชิ้น
+                            </span>
+                        </div>
+                        <div className="grid grid-cols-2 gap-1.5 p-1 rounded-lg" style=${{ backgroundColor: 'var(--surface-warm)' }}>
+                            <button
+                                type="button"
+                                onClick=${() => setCheckoutStep('cart')}
+                                className="py-1.5 px-2 rounded-md text-xs font-display font-semibold cursor-pointer border-none transition-colors"
+                                style=${checkoutStep === 'cart'
+                                    ? { backgroundColor: '#FFFFFF', color: 'var(--brand)', boxShadow: '0 1px 2px rgba(0,0,0,0.06)' }
+                                    : { backgroundColor: 'transparent', color: 'var(--muted)' }}
+                            >
+                                1. ตรวจสอบสินค้า
+                            </button>
+                            <button
+                                type="button"
+                                onClick=${() => setCheckoutStep('checkout')}
+                                className="py-1.5 px-2 rounded-md text-xs font-display font-semibold cursor-pointer border-none transition-colors"
+                                style=${checkoutStep === 'checkout'
+                                    ? { backgroundColor: '#FFFFFF', color: 'var(--brand)', boxShadow: '0 1px 2px rgba(0,0,0,0.06)' }
+                                    : { backgroundColor: 'transparent', color: 'var(--muted)' }}
+                            >
+                                2. จัดส่ง & ชำระเงิน
+                            </button>
+                        </div>
+                    </div>
+
+                    ${checkoutStep === 'cart' ? html`
+                        <!-- STEP 1: SPACIOUS CART ITEMS -->
+                        <div className="flex-grow overflow-y-auto p-4 space-y-2.5">
+                            ${cart.map(item => html`
+                                <div key=${item.id} className="flex gap-3 p-2.5 rounded-xl border bg-white" style=${{ borderColor: 'var(--border)' }}>
+                                    <div className="w-16 h-16 rounded-lg border flex-shrink-0 bg-white p-1 flex items-center justify-center" style=${{ borderColor: '#EFECE4' }}>
+                                        <img src=${item.image} alt=${item.name} className="w-full h-full object-contain" onError=${(e) => e.target.src = 'https://placehold.co/100'} />
+                                    </div>
+                                    <div className="flex-grow min-w-0 flex flex-col justify-between">
+                                        <div className="flex justify-between items-start gap-2">
+                                            <div className="min-w-0">
+                                                <h4 className="text-sm font-bold text-gray-800 leading-snug line-clamp-2">${item.name}</h4>
+                                                <p className="text-xs text-gray-500 mt-0.5">
+                                                    ฿${item.price.toLocaleString()}/${item.unit} · ประมาณ ${item.weight} กก.
+                                                    ${item.qty >= item.stock && html`<span className="text-red-600 font-semibold ml-1">(ครบสต๊อกแล้ว)</span>`}
+                                                </p>
+                                            </div>
+                                            <button
+                                                type="button"
+                                                onClick=${() => removeFromCart(item.id)}
+                                                title="ลบรายการนี้"
+                                                className="text-gray-400 hover:text-red-600 bg-transparent border-none cursor-pointer p-1 text-sm flex-shrink-0"
+                                            >
+                                                <i className="fas fa-trash-alt"></i>
+                                            </button>
+                                        </div>
+                                        <div className="flex items-center justify-between mt-2">
+                                            <div className="qty-box">
+                                                <button type="button" onClick=${() => item.qty === 1 ? removeFromCart(item.id) : updateQty(item.id, -1)} aria-label="ลดจำนวน">
+                                                    <i className="fas fa-minus"></i>
+                                                </button>
+                                                <span className="px-2.5 text-sm font-bold text-gray-800">${item.qty}</span>
+                                                <button type="button" onClick=${() => updateQty(item.id, 1)} disabled=${item.qty >= item.stock} aria-label="เพิ่มจำนวน">
+                                                    <i className="fas fa-plus"></i>
+                                                </button>
+                                            </div>
+                                            <span className="font-display font-bold text-base" style=${{ color: 'var(--brand)' }}>
+                                                ฿${(item.price * item.qty).toLocaleString()}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            `)}
+
+                            <div className="rounded-xl px-3 py-2.5 text-xs flex items-start gap-2" style=${{ backgroundColor: 'var(--gold-soft)', border: '1px solid #EED9B3', color: '#7A4F12' }}>
+                                <i className="fas fa-info-circle mt-0.5 flex-shrink-0"></i>
+                                <span>${shippingTip}</span>
+                            </div>
+                        </div>
+
+                        <!-- STEP 1 SUMMARY FOOTER -->
+                        <div className="p-4 border-t bg-white space-y-3" style=${{ borderColor: 'var(--border)' }}>
+                            <div className="space-y-1.5 text-sm">
+                                <div className="flex justify-between text-gray-600">
+                                    <span>ค่าสินค้า (${itemCount} ชิ้น)</span>
+                                    <span className="font-semibold text-gray-800">฿${subTotal.toLocaleString()}</span>
+                                </div>
+                                <div className="flex justify-between text-gray-600">
+                                    <span>ค่าจัดส่ง (${totalWeight.toLocaleString()} กก.)</span>
+                                    <span className="font-semibold text-gray-800">฿${shippingCost.toLocaleString()}</span>
+                                </div>
+                                <div className="flex justify-between items-baseline pt-2 border-t" style=${{ borderColor: 'var(--border)' }}>
+                                    <span className="font-display font-semibold text-gray-800">ยอดชำระทั้งหมด</span>
+                                    <span className="font-display text-2xl font-bold" style=${{ color: 'var(--brand)' }}>฿${totalAmount.toLocaleString()}</span>
+                                </div>
+                            </div>
+                            <button type="button" onClick=${() => setCheckoutStep('checkout')} className="btn-primary">
+                                ดำเนินการสั่งซื้อและชำระเงิน <i className="fas fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    ` : html`
+                        <!-- STEP 2: DELIVERY + PAYMENT -->
+                        <div className="flex-grow overflow-y-auto p-4 space-y-4" style=${{ backgroundColor: '#FAF9F5' }}>
+                            <!-- Mini Order Recap -->
+                            <div className="bg-white rounded-xl p-3 border flex items-center justify-between text-sm" style=${{ borderColor: 'var(--border)' }}>
+                                <div>
+                                    <p className="text-xs text-gray-500">สรุปรายการ (${itemCount} ชิ้น · ${totalWeight.toLocaleString()} กก.)</p>
+                                    <p className="font-display font-bold text-lg" style=${{ color: 'var(--brand)' }}>ยอดโอน ฿${totalAmount.toLocaleString()}</p>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick=${() => setCheckoutStep('cart')}
+                                    className="text-xs font-semibold px-3 py-1.5 rounded-lg border cursor-pointer bg-white hover:bg-gray-50"
+                                    style=${{ borderColor: 'var(--border-strong)', color: 'var(--ink)' }}
+                                >
+                                    <i className="fas fa-pen mr-1"></i> แก้ไขสินค้า
+                                </button>
+                            </div>
+
+                            <!-- Delivery Details -->
+                            <div className="bg-white p-3.5 rounded-xl border space-y-2.5" style=${{ borderColor: 'var(--border)' }}>
+                                <h3 className="font-display text-sm font-semibold flex items-center gap-2" style=${{ color: 'var(--ink)' }}>
+                                    <i className="fas fa-map-marker-alt" style=${{ color: 'var(--brand)' }}></i> ข้อมูลผู้รับและที่อยู่จัดส่ง
+                                </h3>
+                                <div>
+                                    <label className="block text-xs font-semibold text-gray-600 mb-1">ชื่อ-นามสกุลผู้รับ *</label>
+                                    <input type="text" placeholder="ระบุชื่อ-สกุลผู้รับสินค้า" className="form-field" value=${memberName} onChange=${(e) => setMemberName(e.target.value)} />
+                                </div>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <div>
+                                        <label className="block text-xs font-semibold text-gray-600 mb-1">เบอร์โทรศัพท์ *</label>
+                                        <input type="tel" placeholder="เช่น 0812345678" className="form-field" value=${phoneNumber} onChange=${(e) => setPhoneNumber(e.target.value)} />
+                                    </div>
+                                    <div>
+                                        <label className="block text-xs font-semibold text-gray-600 mb-1">รหัสสมาชิก (ถ้ามี)</label>
+                                        <input type="text" placeholder="ไม่บังคับ" className="form-field" value=${memberId} onChange=${(e) => setMemberId(e.target.value)} />
+                                    </div>
+                                </div>
+                                <div>
+                                    <label className="block text-xs font-semibold text-gray-600 mb-1">ที่อยู่จัดส่งโดยละเอียด *</label>
+                                    <textarea placeholder="บ้านเลขที่ หมู่ ซอย ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์" className="form-field resize-none h-20" value=${address} onChange=${(e) => setAddress(e.target.value)}></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Payment Info (Co-op Direct Account) -->
+                            <div className="bank-card space-y-2.5">
+                                <div className="flex items-center justify-between pb-2 border-b" style=${{ borderColor: '#C8D7E8' }}>
+                                    <h3 className="font-display text-sm font-semibold flex items-center gap-2" style=${{ color: 'var(--navy)' }}>
+                                        <i className="fas fa-university"></i> ชำระเงินเข้าบัญชีสหกรณ์ฯ
+                                    </h3>
+                                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-white" style=${{ color: 'var(--navy)' }}>ธนาคารกรุงไทย</span>
+                                </div>
+
+                                <div className="bg-white rounded-lg p-3 border flex items-center justify-between gap-2" style=${{ borderColor: '#D6E2F0' }}>
+                                    <div>
+                                        <p className="text-[11px] text-gray-500">เลขที่บัญชี</p>
+                                        <p className="font-display text-lg font-bold tracking-wider" style=${{ color: 'var(--navy)' }}>${COOP_BANK_ACC}</p>
+                                        <p className="text-xs text-gray-600 mt-0.5">ชื่อบัญชี: สหกรณ์การเกษตรชุมพลบุรี จำกัด</p>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick=${() => copyTextSafe(COOP_BANK_ACC.replace(/-/g, ''), () => {
+                                            setCopiedBank(true);
+                                            notify('คัดลอกเลขที่บัญชีแล้ว', 'success');
+                                            setTimeout(() => setCopiedBank(false), 2000);
+                                        })}
+                                        className="px-3 py-2 rounded-lg text-xs font-semibold border cursor-pointer flex-shrink-0"
+                                        style=${{ borderColor: '#B8CCE3', backgroundColor: '#F4F8FC', color: 'var(--navy)' }}
+                                    >
+                                        <i className=${`fas ${copiedBank ? 'fa-check' : 'fa-copy'} mr-1`}></i>
+                                        ${copiedBank ? 'คัดลอกแล้ว' : 'คัดลอก'}
+                                    </button>
+                                </div>
+
+                                ${qrUrl && totalAmount > 0 && html`
+                                    <div className="bg-white rounded-lg p-3 border text-center" style=${{ borderColor: '#D6E2F0' }}>
+                                        <p className="text-xs font-bold mb-2 flex items-center justify-center gap-1.5" style=${{ color: 'var(--navy)' }}>
+                                            <i className="fas fa-qrcode"></i> หรือสแกน PromptPay QR (ยอดตรงอัตโนมัติ)
+                                        </p>
+                                        <img src=${qrUrl} alt="PromptPay QR Code" className="w-36 h-36 mx-auto object-contain rounded border border-gray-100 p-1" />
+                                        <p className="text-xs text-gray-600 mt-2">
+                                            ยอดโอนสุทธิ <strong style=${{ color: 'var(--brand)' }}>฿${totalAmount.toLocaleString()}</strong>
+                                        </p>
+                                    </div>
+                                `}
+                            </div>
+
+                            <!-- Slip Upload -->
+                            <div className="bg-white p-3.5 rounded-xl border" style=${{ borderColor: 'var(--border)' }}>
+                                <h3 className="font-display text-sm font-semibold mb-2.5 flex items-center gap-2" style=${{ color: 'var(--ink)' }}>
+                                    <i className="fas fa-receipt" style=${{ color: 'var(--brand)' }}></i> แนบหลักฐานการโอนเงิน *
+                                </h3>
+                                <div className="relative border-2 border-dashed rounded-xl p-4 text-center cursor-pointer transition-colors" style=${slipImage ? { borderColor: 'var(--brand)', backgroundColor: 'var(--brand-soft)' } : { borderColor: 'var(--border-strong)', backgroundColor: '#FCFBF8' }}>
+                                    <input type="file" accept="image/*" onChange=${handleFileChange} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+                                    ${slipImage ? html`
+                                        <div className="relative">
+                                            <p className="text-xs font-bold mb-2 flex items-center justify-center gap-1" style=${{ color: 'var(--brand)' }}>
+                                                <i className="fas fa-check-circle"></i> แนบสลิปเรียบร้อยแล้ว
+                                            </p>
+                                            <img src=${slipImage} alt="Slip Preview" className="max-h-36 mx-auto rounded-lg border border-gray-200" />
+                                            <button
+                                                type="button"
+                                                onClick=${(e) => { e.preventDefault(); setSlipImage(null); }}
+                                                className="absolute -top-1 -right-1 bg-red-600 text-white rounded-full w-7 h-7 text-xs flex items-center justify-center border-none cursor-pointer"
+                                                title="ลบรูปสลิป"
+                                            >
+                                                <i className="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    ` : html`
+                                        <div className="py-2 text-gray-500">
+                                            <i className="fas fa-image text-2xl mb-1.5 block text-gray-400"></i>
+                                            <p className="text-sm font-semibold text-gray-700">แตะเพื่อเลือกรูปสลิปโอนเงิน</p>
+                                            <p className="text-xs text-gray-400 mt-0.5">รองรับไฟล์ภาพ JPG, PNG (ไม่เกิน 5MB)</p>
+                                        </div>
+                                    `}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STEP 2 SUBMIT FOOTER -->
+                        <div className="p-4 bg-white border-t space-y-2" style=${{ borderColor: 'var(--border)' }}>
+                            <button
+                                type="button"
+                                onClick=${handleSubmitOrder}
+                                disabled=${submitting || !memberName.trim() || !phoneNumber.trim() || !address.trim() || !slipImage}
+                                className="btn-primary"
+                            >
+                                ${submitting ? html`<div className="loader"></div>` : html`<i className="fas fa-check-circle"></i>`}
+                                ${submitting ? 'กำลังบันทึกคำสั่งซื้อ...' : `ยืนยันการสั่งซื้อ (฿${totalAmount.toLocaleString()})`}
+                            </button>
+                            ${(!memberName.trim() || !phoneNumber.trim() || !address.trim() || !slipImage) && html`
+                                <p className="text-[11px] text-center text-gray-400">กรุณากรอกข้อมูลผู้รับและแนบสลิปให้ครบเพื่อกดยืนยัน</p>
+                            `}
+                        </div>
+                    `}
+                </div>
+            `;
+        };
+
+        // ==========================================
+        // 🔎 PRODUCT QUICK-VIEW MODAL
+        // ==========================================
+        const ProductDetailModal = ({ product, cartQty, onAdd, onUpdateQty, onRemove, onClose }) => {
+            if (!product) return null;
+            const isOutOfStock = product.status === 'สินค้าหมด' || product.stock <= 0;
+
+            return html`
+                <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" style=${{ background: 'rgba(15, 23, 20, 0.55)' }} onClick=${onClose}>
+                    <div className="bg-white w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl overflow-hidden shadow-2xl max-h-[90dvh] flex flex-col" onClick=${(e) => e.stopPropagation()}>
+                        <div className="px-4 py-3 border-b flex items-center justify-between" style=${{ borderColor: 'var(--border)' }}>
+                            <span className="text-xs font-semibold px-2.5 py-0.5 rounded" style=${{ backgroundColor: 'var(--surface-warm)', color: 'var(--muted)' }}>
+                                ${product.category}
+                            </span>
+                            <button type="button" onClick=${onClose} className="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 border-none cursor-pointer flex items-center justify-center">
+                                <i className="fas fa-times"></i>
+                            </button>
+                        </div>
+
+                        <div className="overflow-y-auto p-5 space-y-4">
+                            <div className="aspect-square max-h-72 mx-auto rounded-xl border bg-white p-3 flex items-center justify-center" style=${{ borderColor: 'var(--border)' }}>
+                                <img src=${product.image} alt=${product.name} className=${`w-full h-full object-contain ${isOutOfStock ? 'grayscale' : ''}`} onError=${(e) => e.target.src = 'https://placehold.co/400'} />
+                            </div>
+
+                            <div>
+                                <h3 className="font-display text-lg font-bold text-gray-900 leading-snug">${product.name}</h3>
+                                <div className="flex items-baseline justify-between mt-2">
+                                    ${isOutOfStock && product.price <= 0 ? html`
+                                        <span className="font-display text-base font-semibold text-red-700">สินค้าหมดชั่วคราว</span>
+                                    ` : html`
+                                        <div className="flex items-baseline gap-1.5">
+                                            <span className="font-display text-2xl font-bold" style=${{ color: 'var(--brand)' }}>฿${product.price.toLocaleString()}</span>
+                                            <span className="text-sm text-gray-500">/ ${product.unit}</span>
+                                        </div>
+                                    `}
+                                    <span className="text-xs font-semibold px-2.5 py-1 rounded-md" style=${isOutOfStock ? { backgroundColor: '#FEF2F2', color: '#B91C1C' } : { backgroundColor: 'var(--brand-soft)', color: 'var(--brand)' }}>
+                                        ${isOutOfStock ? 'หมดชั่วคราว' : `พร้อมส่ง · เหลือ ${product.stock.toLocaleString()} ${product.unit}`}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div className="rounded-xl p-3 text-xs space-y-1.5" style=${{ backgroundColor: 'var(--surface-warm)', color: 'var(--muted)' }}>
+                                <div className="flex justify-between">
+                                    <span>น้ำหนักโดยประมาณ (สำหรับคำนวณค่าส่ง)</span>
+                                    <strong className="text-gray-800">${product.weight} กก. / ${product.unit}</strong>
+                                </div>
+                                <div className="flex justify-between">
+                                    <span>การจัดส่ง</span>
+                                    <strong className="text-gray-800">ไปรษณีย์ไทย (มีเลขพัสดุตรวจสอบได้)</strong>
+                                </div>
+                                <div className="flex justify-between">
+                                    <span>ราคาพิเศษหน้าเว็บสหกรณ์ฯ</span>
+                                    <strong style=${{ color: 'var(--gold)' }}>ไม่บวกค่าธรรมเนียมแพลตฟอร์ม</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="p-4 border-t bg-white" style=${{ borderColor: 'var(--border)' }}>
+                            ${isOutOfStock ? html`
+                                <button type="button" disabled className="btn-primary">สินค้าหมดชั่วคราว</button>
+                            ` : cartQty > 0 ? html`
+                                <div className="flex items-center gap-3">
+                                    <div className="card-stepper flex-1" style=${{ minHeight: '46px' }}>
+                                        <button type="button" onClick=${() => cartQty === 1 ? onRemove(product.id) : onUpdateQty(product.id, -1)} style=${{ width: '40px', height: '38px' }}>
+                                            <i className="fas fa-minus"></i>
+                                        </button>
+                                        <span className="font-display font-bold text-base">อยู่ในตะกร้า ${cartQty} ${product.unit}</span>
+                                        <button type="button" onClick=${() => onUpdateQty(product.id, 1)} disabled=${cartQty >= product.stock} style=${{ width: '40px', height: '38px' }}>
+                                            <i className="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                    <button type="button" onClick=${onClose} className="px-4 h-[46px] rounded-lg border font-display font-semibold text-sm bg-white cursor-pointer" style=${{ borderColor: 'var(--border-strong)', color: 'var(--ink)' }}>
+                                        เลือกต่อ
+                                    </button>
+                                </div>
+                            ` : html`
+                                <button type="button" onClick=${() => onAdd(product)} className="btn-primary">
+                                    <i className="fas fa-cart-plus"></i> เพิ่มลงตะกร้า — ฿${product.price.toLocaleString()}
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                </div>
+            `;
+        };
+
+        // ==========================================
+        // 📦 ORDER TRACKING MODAL (PDPA-SAFE)
+        // ==========================================
         const TrackingModal = ({ onClose, initialQuery = '' }) => {
             const [query, setQuery] = useState(initialQuery);
             const [searching, setSearching] = useState(false);
@@ -728,19 +924,19 @@
             };
 
             return html`
-                <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" style=${{ background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(3px)' }} onClick=${onClose}>
-                    <div className="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92dvh]" onClick=${(e) => e.stopPropagation()}>
-                        <div className="cart-head flex justify-between items-center flex-shrink-0">
-                            <h2 className="font-bold text-white flex items-center gap-2 text-base sm:text-lg">
-                                <i className="fas fa-shipping-fast"></i>
+                <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" style=${{ background: 'rgba(15, 23, 20, 0.55)' }} onClick=${onClose}>
+                    <div className="bg-white w-full sm:max-w-xl rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92dvh]" onClick=${(e) => e.stopPropagation()}>
+                        <div className="px-5 py-4 flex justify-between items-center flex-shrink-0" style=${{ backgroundColor: 'var(--brand)', color: '#FFFFFF' }}>
+                            <h2 className="font-display font-semibold flex items-center gap-2 text-base">
+                                <i className="fas fa-truck"></i>
                                 ตรวจสอบสถานะและเลขพัสดุ
                             </h2>
-                            <button onClick=${onClose} className="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center border-none cursor-pointer">
+                            <button type="button" onClick=${onClose} className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center border-none cursor-pointer">
                                 <i className="fas fa-times"></i>
                             </button>
                         </div>
 
-                        <div className="p-4 sm:p-5 border-b border-gray-100 bg-gray-50/70 flex-shrink-0">
+                        <div className="p-4 sm:p-5 border-b flex-shrink-0" style=${{ borderColor: 'var(--border)', backgroundColor: '#FCFBF8' }}>
                             <form onSubmit=${handleSubmit} className="flex flex-col sm:flex-row gap-2">
                                 <div className="relative flex-grow">
                                     <i className="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
@@ -749,24 +945,24 @@
                                         placeholder="กรอกเบอร์โทร 10 หลัก หรือ รหัส ORD-..."
                                         value=${query}
                                         onChange=${(e) => setQuery(e.target.value)}
-                                        className="form-field pl-10 bg-white"
+                                        className="form-field pl-10"
                                         autoFocus
                                     />
                                 </div>
-                                <button type="submit" disabled=${searching} className="px-5 py-2.5 rounded-xl text-white font-bold text-sm cursor-pointer border-none flex items-center justify-center gap-2 flex-shrink-0" style=${{ background: 'var(--grad-green)', fontFamily: "'Sarabun',sans-serif" }}>
-                                    ${searching ? html`<div className="loader" style=${{ width:'16px', height:'16px' }}></div>` : html`<i className="fas fa-search"></i>`}
+                                <button type="submit" disabled=${searching} className="btn-primary sm:w-auto sm:px-6" style=${{ minHeight: '42px' }}>
+                                    ${searching ? html`<div className="loader"></div>` : html`<i className="fas fa-search"></i>`}
                                     ค้นหา
                                 </button>
                             </form>
-                            <p className="text-[11px] text-gray-400 mt-2 flex items-center gap-1">
-                                <i className="fas fa-shield-alt text-green-600"></i>
-                                เพื่อความปลอดภัยข้อมูลส่วนบุคคล กรุณาใช้เบอร์โทรศัพท์ที่ใช้สั่งซื้อหรือรหัสคำสั่งซื้อ
+                            <p className="text-xs text-gray-500 mt-2 flex items-center gap-1.5">
+                                <i className="fas fa-lock text-xs" style=${{ color: 'var(--brand)' }}></i>
+                                ใช้เบอร์โทรศัพท์ที่ใช้ตอนสั่งซื้อ หรือรหัสคำสั่งซื้อเพื่อความปลอดภัยของข้อมูล
                             </p>
                         </div>
 
-                        <div className="p-4 sm:p-5 overflow-y-auto flex-grow space-y-4">
+                        <div className="p-4 sm:p-5 overflow-y-auto flex-grow space-y-4" style=${{ backgroundColor: 'var(--bg-page)' }}>
                             ${error && html`
-                                <div className="bg-red-50 border border-red-200 text-red-600 rounded-2xl p-3.5 text-sm flex items-center gap-2">
+                                <div className="bg-red-50 border border-red-200 text-red-700 rounded-xl p-3.5 text-sm flex items-center gap-2">
                                     <i className="fas fa-exclamation-circle flex-shrink-0"></i>
                                     <span>${error}</span>
                                 </div>
@@ -774,24 +970,24 @@
 
                             ${searching && html`
                                 <div className="text-center py-10 text-gray-500">
-                                    <i className="fas fa-circle-notch fa-spin text-3xl text-green-600 mb-3 block"></i>
+                                    <i className="fas fa-circle-notch fa-spin text-2xl mb-2 block" style=${{ color: 'var(--brand)' }}></i>
                                     <p className="text-sm font-semibold">กำลังค้นหาข้อมูลคำสั่งซื้อ...</p>
                                 </div>
                             `}
 
                             ${!searching && searched && !error && orders.length === 0 && html`
-                                <div className="text-center py-10 text-gray-400">
-                                    <i className="fas fa-box-open text-4xl text-gray-200 mb-3 block"></i>
-                                    <p className="font-bold text-gray-600">ไม่พบรายการสั่งซื้อ</p>
-                                    <p className="text-xs text-gray-400 mt-1">ตรวจสอบเบอร์โทรศัพท์ (10 หลัก) หรือรหัสคำสั่งซื้อให้ถูกต้อง</p>
+                                <div className="text-center py-10 bg-white rounded-xl border" style=${{ borderColor: 'var(--border)' }}>
+                                    <i className="fas fa-box-open text-3xl text-gray-300 mb-2 block"></i>
+                                    <p className="font-display font-semibold text-gray-700">ไม่พบรายการสั่งซื้อ</p>
+                                    <p className="text-xs text-gray-500 mt-1">กรุณาตรวจสอบเบอร์โทรศัพท์ (10 หลัก) หรือรหัสคำสั่งซื้ออีกครั้ง</p>
                                 </div>
                             `}
 
                             ${!searching && !searched && html`
-                                <div className="text-center py-8 text-gray-400">
-                                    <i className="fas fa-truck text-4xl text-green-200 mb-3 block"></i>
-                                    <p className="text-sm font-semibold text-gray-600">ติดตามสถานะคำสั่งซื้อและเลขพัสดุไปรษณีย์ไทย</p>
-                                    <p className="text-xs text-gray-400 mt-1">กรอกเบอร์โทรศัพท์ที่ใช้ตอนสั่งซื้อ แล้วกดปุ่ม "ค้นหา"</p>
+                                <div className="text-center py-8 bg-white rounded-xl border px-4" style=${{ borderColor: 'var(--border)' }}>
+                                    <i className="fas fa-shipping-fast text-3xl mb-2 block" style=${{ color: 'var(--brand)' }}></i>
+                                    <p className="font-display text-sm font-semibold text-gray-800">ติดตามสถานะคำสั่งซื้อและเลขพัสดุไปรษณีย์ไทย</p>
+                                    <p className="text-xs text-gray-500 mt-1">กรอกเบอร์โทร 10 หลัก หรือรหัส ORD-... ด้านบน แล้วกดค้นหา</p>
                                 </div>
                             `}
 
@@ -800,51 +996,51 @@
                                 const isCancelled = ord.status === 'ยกเลิก';
                                 const trackUrl = getCarrierTrackUrl(ord.carrier, ord.trackingNo);
                                 return html`
-                                    <div key=${ord.orderId} className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-                                        <div className="px-4 py-3 bg-gray-50 border-b border-gray-100 flex flex-wrap justify-between items-center gap-2">
+                                    <div key=${ord.orderId} className="bg-white rounded-xl border overflow-hidden" style=${{ borderColor: 'var(--border)' }}>
+                                        <div className="px-4 py-3 border-b flex flex-wrap justify-between items-center gap-2" style=${{ borderColor: 'var(--border)', backgroundColor: '#FCFBF8' }}>
                                             <div>
-                                                <span className="font-mono font-extrabold text-green-800 text-sm">${ord.orderId}</span>
-                                                <span className="text-xs text-gray-400 ml-2">${formatThaiDateTime(ord.date)}</span>
+                                                <span className="font-mono font-bold text-sm" style=${{ color: 'var(--brand)' }}>${ord.orderId}</span>
+                                                <span className="text-xs text-gray-500 ml-2">${formatThaiDateTime(ord.date)}</span>
                                             </div>
-                                            <span className="text-xs text-gray-500">คุณ ${ord.customerName}</span>
+                                            <span className="text-xs text-gray-600">คุณ ${ord.customerName}</span>
                                         </div>
 
                                         <div className="p-4 space-y-3.5">
                                             ${isCancelled ? html`
-                                                <div className="bg-red-50 border border-red-200 text-red-700 rounded-xl px-3.5 py-2.5 text-sm font-bold flex items-center gap-2">
+                                                <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg px-3.5 py-2.5 text-sm font-semibold flex items-center gap-2">
                                                     <i className="fas fa-times-circle"></i> คำสั่งซื้อนี้ถูกยกเลิกแล้ว
                                                 </div>
                                             ` : html`
                                                 <div className="grid grid-cols-3 gap-2 text-center">
-                                                    <div className=${`p-2 rounded-xl border ${step >= 1 ? 'bg-green-50 border-green-300 text-green-800' : 'bg-gray-50 border-gray-200 text-gray-400'}`}>
-                                                        <i className=${`fas ${step >= 1 ? 'fa-check-circle text-green-600' : 'fa-circle text-gray-300'} block mb-1`}></i>
-                                                        <span className="text-[11px] font-bold block">1. รอยืนยัน</span>
+                                                    <div className="p-2 rounded-lg border" style=${step >= 1 ? { backgroundColor: 'var(--brand-soft)', borderColor: '#B8D4C7', color: 'var(--brand)' } : { backgroundColor: '#F9F8F5', borderColor: 'var(--border)', color: '#9CA3AF' }}>
+                                                        <i className=${`fas ${step >= 1 ? 'fa-check-circle' : 'fa-circle'} block mb-1 text-sm`}></i>
+                                                        <span className="text-[11px] font-semibold block">1. รอยืนยัน</span>
                                                     </div>
-                                                    <div className=${`p-2 rounded-xl border ${step >= 2 ? 'bg-blue-50 border-blue-300 text-blue-800' : 'bg-gray-50 border-gray-200 text-gray-400'}`}>
-                                                        <i className=${`fas ${step >= 2 ? 'fa-box-open text-blue-600' : 'fa-circle text-gray-300'} block mb-1`}></i>
-                                                        <span className="text-[11px] font-bold block">2. กำลังจัดเตรียม</span>
+                                                    <div className="p-2 rounded-lg border" style=${step >= 2 ? { backgroundColor: 'var(--navy-soft)', borderColor: '#B8CCE3', color: 'var(--navy)' } : { backgroundColor: '#F9F8F5', borderColor: 'var(--border)', color: '#9CA3AF' }}>
+                                                        <i className=${`fas ${step >= 2 ? 'fa-box-open' : 'fa-circle'} block mb-1 text-sm`}></i>
+                                                        <span className="text-[11px] font-semibold block">2. กำลังจัดเตรียม</span>
                                                     </div>
-                                                    <div className=${`p-2 rounded-xl border ${step >= 3 ? 'bg-green-600 border-green-700 text-white' : 'bg-gray-50 border-gray-200 text-gray-400'}`}>
-                                                        <i className=${`fas ${step >= 3 ? 'fa-shipping-fast text-white' : 'fa-circle text-gray-300'} block mb-1`}></i>
-                                                        <span className="text-[11px] font-bold block">3. จัดส่งแล้ว</span>
+                                                    <div className="p-2 rounded-lg border" style=${step >= 3 ? { backgroundColor: 'var(--brand)', borderColor: 'var(--brand)', color: '#FFFFFF' } : { backgroundColor: '#F9F8F5', borderColor: 'var(--border)', color: '#9CA3AF' }}>
+                                                        <i className=${`fas ${step >= 3 ? 'fa-shipping-fast' : 'fa-circle'} block mb-1 text-sm`}></i>
+                                                        <span className="text-[11px] font-semibold block">3. จัดส่งแล้ว</span>
                                                     </div>
                                                 </div>
                                             `}
 
                                             ${ord.trackingNo ? html`
-                                                <div className="bg-green-50 border-2 border-green-200 rounded-2xl p-3.5 space-y-2.5">
+                                                <div className="rounded-xl p-3.5 space-y-2.5 border" style=${{ backgroundColor: 'var(--brand-soft)', borderColor: '#B8D4C7' }}>
                                                     <div className="flex justify-between items-center text-xs">
-                                                        <span className="font-bold text-green-800 flex items-center gap-1.5">
+                                                        <span className="font-bold flex items-center gap-1.5" style=${{ color: 'var(--brand)' }}>
                                                             <i className="fas fa-truck"></i> ${ord.carrier || 'ไปรษณีย์ไทย'}
                                                         </span>
                                                         ${ord.shippedAt && html`
-                                                            <span className="text-gray-500">ส่งเมื่อ ${formatThaiDateTime(ord.shippedAt)}</span>
+                                                            <span className="text-gray-600">ส่งเมื่อ ${formatThaiDateTime(ord.shippedAt)}</span>
                                                         `}
                                                     </div>
-                                                    <div className="bg-white rounded-xl border border-green-200 px-3 py-2.5 flex items-center justify-between gap-2">
+                                                    <div className="bg-white rounded-lg border px-3 py-2.5 flex items-center justify-between gap-2" style=${{ borderColor: '#CBE0D6' }}>
                                                         <div>
-                                                            <p className="text-[10px] text-gray-400">เลขพัสดุ (Tracking Number)</p>
-                                                            <p className="font-mono text-lg font-extrabold text-green-900 tracking-wider select-all">${ord.trackingNo}</p>
+                                                            <p className="text-[11px] text-gray-500">เลขพัสดุ (Tracking Number)</p>
+                                                            <p className="font-mono text-lg font-bold tracking-wider select-all" style=${{ color: 'var(--ink)' }}>${ord.trackingNo}</p>
                                                         </div>
                                                         <button
                                                             type="button"
@@ -852,41 +1048,42 @@
                                                                 setCopiedId(ord.orderId);
                                                                 setTimeout(() => setCopiedId(''), 2000);
                                                             })}
-                                                            className="px-3 py-1.5 rounded-lg bg-green-100 hover:bg-green-200 text-green-800 text-xs font-bold border-none cursor-pointer flex items-center gap-1 flex-shrink-0"
+                                                            className="px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer flex items-center gap-1 flex-shrink-0"
+                                                            style=${{ backgroundColor: 'var(--brand-soft)', borderColor: '#B8D4C7', color: 'var(--brand)' }}
                                                         >
                                                             <i className=${`fas ${copiedId === ord.orderId ? 'fa-check' : 'fa-copy'}`}></i>
                                                             ${copiedId === ord.orderId ? 'คัดลอกแล้ว' : 'คัดลอก'}
                                                         </button>
                                                     </div>
                                                     ${ord.shippingNote && html`
-                                                        <p className="text-xs text-gray-600 bg-white/70 rounded-lg px-2.5 py-1.5">
-                                                            <i className="fas fa-sticky-note text-green-600 mr-1"></i> ${ord.shippingNote}
+                                                        <p className="text-xs text-gray-700 bg-white/80 rounded-lg px-2.5 py-1.5">
+                                                            <i className="fas fa-sticky-note mr-1" style=${{ color: 'var(--gold)' }}></i> ${ord.shippingNote}
                                                         </p>
                                                     `}
                                                     ${trackUrl && html`
-                                                        <a href=${trackUrl} target="_blank" rel="noopener noreferrer" className="w-full py-2.5 px-4 rounded-xl text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 no-underline shadow-sm" style=${{ background: 'var(--grad-green)', textDecoration: 'none' }}>
-                                                            <i className="fas fa-external-link-alt"></i>
-                                                            ติดตามพัสดุบนเว็บ ${ord.carrier || 'ไปรษณีย์ไทย'}
+                                                        <a href=${trackUrl} target="_blank" rel="noopener noreferrer" className="btn-primary no-underline text-sm" style=${{ minHeight: '40px', textDecoration: 'none' }}>
+                                                            <i className="fas fa-external-link-alt text-xs"></i>
+                                                            เช็คสถานะบนเว็บ ${ord.carrier || 'ไปรษณีย์ไทย'}
                                                         </a>
                                                     `}
                                                 </div>
                                             ` : !isCancelled && html`
-                                                <div className="bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5 text-xs text-amber-800 flex items-start gap-2">
+                                                <div className="rounded-lg px-3.5 py-2.5 text-xs flex items-start gap-2" style=${{ backgroundColor: 'var(--gold-soft)', border: '1px solid #EED9B3', color: '#7A4F12' }}>
                                                     <i className="fas fa-info-circle mt-0.5 flex-shrink-0"></i>
-                                                    <span>เจ้าหน้าที่กำลังตรวจสอบ/จัดเตรียมสินค้า เมื่อจัดส่งเรียบร้อยแล้วเลขพัสดุจะแสดงที่นี่อัตโนมัติ</span>
+                                                    <span>เจ้าหน้าที่กำลังตรวจสอบและจัดเตรียมสินค้า เมื่อจัดส่งเรียบร้อยแล้วเลขพัสดุจะแสดงที่นี่อัตโนมัติ</span>
                                                 </div>
                                             `}
 
-                                            <div className="bg-gray-50 rounded-xl p-3 border border-gray-100 space-y-1">
+                                            <div className="rounded-lg p-3 border space-y-1" style=${{ backgroundColor: '#FAF9F5', borderColor: 'var(--border)' }}>
                                                 ${(ord.items || []).map((it, idx) => html`
                                                     <div key=${idx} className="flex justify-between text-xs text-gray-700">
                                                         <span>${it.name}</span>
                                                         <span className="font-bold text-gray-900 ml-2">x${it.qty}</span>
                                                     </div>
                                                 `)}
-                                                <div className="flex justify-between items-center pt-2 mt-1.5 border-t border-gray-200 text-sm">
-                                                    <span className="text-gray-500 font-semibold">ยอดรวมสุทธิ</span>
-                                                    <span className="font-extrabold text-green-700">฿${Number(ord.total || 0).toLocaleString()}</span>
+                                                <div className="flex justify-between items-center pt-2 mt-1.5 border-t text-sm" style=${{ borderColor: 'var(--border)' }}>
+                                                    <span className="text-gray-600 font-semibold">ยอดรวมสุทธิ</span>
+                                                    <span className="font-display font-bold" style=${{ color: 'var(--brand)' }}>฿${Number(ord.total || 0).toLocaleString()}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -899,32 +1096,47 @@
             `;
         };
 
+        // ==========================================
+        // 🏪 MAIN STOREFRONT APP
+        // ==========================================
         function App() {
             const [products, setProducts] = useState([]);
             const [loading, setLoading] = useState(true);
             const [cart, setCart] = useState([]);
             const [categoryFilter, setCategoryFilter] = useState('ทั้งหมด');
-            const [searchQuery, setSearchQuery] = useState('');  // ✨ NEW: Search state
+            const [searchQuery, setSearchQuery] = useState('');
+            const [hideOutOfStock, setHideOutOfStock] = useState(false);
+            const [selectedProduct, setSelectedProduct] = useState(null);
+
             const [isCartOpen, setIsCartOpen] = useState(false);
+            const [checkoutStep, setCheckoutStep] = useState('cart');
             const [isTrackOpen, setIsTrackOpen] = useState(false);
             const [trackInitialQuery, setTrackInitialQuery] = useState('');
             const [copiedOrderId, setCopiedOrderId] = useState(false);
+
             const [isSuccess, setIsSuccess] = useState(false);
             const [orderId, setOrderId] = useState('');
             const [memberId, setMemberId] = useState('');
             const [memberName, setMemberName] = useState('');
             const [phoneNumber, setPhoneNumber] = useState('');
-            const [address, setAddress] = useState(''); 
+            const [address, setAddress] = useState('');
             const [slipImage, setSlipImage] = useState(null);
             const [submitting, setSubmitting] = useState(false);
-            
+
             const [toast, setToast] = useState({ show: false, message: '', type: 'error' });
+
+            const notify = (message, type = 'error') => {
+                setToast({ show: true, message, type });
+                setTimeout(() => setToast(prev => prev.message === message ? { show: false, message: '', type: 'error' } : prev), 2800);
+            };
+
             useEffect(() => {
-                window.alert = (message) => {
-                    setToast({ show: true, message, type: 'error' });
-                    setTimeout(() => setToast({ show: false, message: '', type: 'error' }), 3000);
-                };
+                window.alert = (message) => notify(message, 'error');
             }, []);
+
+            useEffect(() => {
+                if (cart.length === 0) setCheckoutStep('cart');
+            }, [cart.length]);
 
             useEffect(() => {
                 if (API_URL !== "วาง_URL_WEB_APP_ตรงนี้") {
@@ -938,7 +1150,8 @@
                         const productsWithWeight = data.map(p => ({
                             ...p,
                             weight: extractWeight(p.name || '', p.unit || '', p.category || ''),
-                            stock: Number(p.stock) || 0
+                            stock: Number(p.stock) || 0,
+                            price: Number(p.price) || 0
                         }));
                         setProducts(productsWithWeight);
                         setLoading(false);
@@ -946,24 +1159,43 @@
                     .catch(err => {
                         console.error('Error fetching products:', err);
                         const mockWithWeight = MOCK_PRODUCTS.map(p => ({
-                             ...p, weight: extractWeight(p.name, p.unit, p.category)
+                            ...p, weight: extractWeight(p.name, p.unit, p.category)
                         }));
                         setProducts(mockWithWeight);
                         setLoading(false);
                     });
                 } else {
                     const mockWithWeight = MOCK_PRODUCTS.map(p => ({
-                         ...p, weight: extractWeight(p.name, p.unit, p.category)
+                        ...p, weight: extractWeight(p.name, p.unit, p.category)
                     }));
-                    setTimeout(() => { setProducts(mockWithWeight); setLoading(false); }, 1000);
+                    setTimeout(() => { setProducts(mockWithWeight); setLoading(false); }, 800);
                 }
             }, []);
 
-            const categories = useMemo(() => ['ทั้งหมด', ...new Set(products.map(p => p.category))], [products]);
+            const categories = useMemo(() => ['ทั้งหมด', ...new Set(products.map(p => p.category).filter(Boolean))], [products]);
 
-            // ✨ PATCH: filteredProducts ตอนนี้รองรับการค้นหาด้วย searchQuery ด้วย
+            const categoryCounts = useMemo(() => {
+                const counts = { 'ทั้งหมด': products.length };
+                products.forEach(p => {
+                    if (p.category) counts[p.category] = (counts[p.category] || 0) + 1;
+                });
+                return counts;
+            }, [products]);
+
+            const outOfStockCount = useMemo(
+                () => products.filter(p => p.status === 'สินค้าหมด' || p.stock <= 0).length,
+                [products]
+            );
+
             const filteredProducts = useMemo(() => {
-                let result = categoryFilter === 'ทั้งหมด' ? products : products.filter(p => p.category === categoryFilter);
+                let result = categoryFilter === 'ทั้งหมด'
+                    ? products.slice()
+                    : products.filter(p => p.category === categoryFilter);
+
+                if (hideOutOfStock) {
+                    result = result.filter(p => p.status !== 'สินค้าหมด' && p.stock > 0);
+                }
+
                 if (searchQuery.trim()) {
                     const q = searchQuery.toLowerCase();
                     result = result.filter(p =>
@@ -971,12 +1203,26 @@
                         (p.category || '').toLowerCase().includes(q)
                     );
                 }
+
+                // เรียงสินค้าพร้อมจำหน่ายขึ้นก่อนเสมอ เพื่อให้หน้าร้านน่าซื้อ
+                result.sort((a, b) => {
+                    const aOut = (a.status === 'สินค้าหมด' || a.stock <= 0) ? 1 : 0;
+                    const bOut = (b.status === 'สินค้าหมด' || b.stock <= 0) ? 1 : 0;
+                    return aOut - bOut;
+                });
+
                 return result;
-            }, [products, categoryFilter, searchQuery]);
-            
+            }, [products, categoryFilter, searchQuery, hideOutOfStock]);
+
+            const cartQtyMap = useMemo(() => {
+                const map = {};
+                cart.forEach(item => { map[item.id] = item.qty; });
+                return map;
+            }, [cart]);
+
             const subTotal = useMemo(() => cart.reduce((sum, item) => sum + (item.price * item.qty), 0), [cart]);
             const totalWeight = useMemo(() => cart.reduce((sum, item) => sum + (item.weight * item.qty), 0), [cart]);
-            
+
             const shippingCost = useMemo(() => {
                 if (totalWeight === 0) return 0;
                 if (totalWeight <= 5) return 40;
@@ -989,13 +1235,13 @@
 
             const addToCart = (product) => {
                 if (product.status === 'สินค้าหมด' || product.stock <= 0) {
-                    return alert('ขออภัย สินค้านี้หมดชั่วคราว');
+                    return notify('ขออภัย สินค้านี้หมดชั่วคราว', 'error');
                 }
                 setCart(prev => {
                     const existing = prev.find(item => item.id === product.id);
                     if (existing) {
                         if (existing.qty >= product.stock) {
-                            alert(`ขออภัย สินค้ามีเพียง ${product.stock} ชิ้น`);
+                            notify(`ขออภัย สินค้ามีเพียง ${product.stock} ${product.unit}`, 'error');
                             return prev;
                         }
                         return prev.map(item => item.id === product.id ? { ...item, qty: item.qty + 1 } : item);
@@ -1005,14 +1251,15 @@
             };
 
             const removeFromCart = (id) => setCart(prev => prev.filter(item => item.id !== id));
-            
+
             const updateQty = (id, delta) => {
                 setCart(prev => prev.map(item => {
                     if (item.id === id) {
                         const productInfo = products.find(p => p.id === id);
                         const stockLimit = productInfo ? productInfo.stock : 999;
                         if (delta > 0 && item.qty >= stockLimit) {
-                            return item; 
+                            notify(`สินค้ามีสต๊อกสูงสุด ${stockLimit} ชิ้น`, 'error');
+                            return item;
                         }
                         const newQty = item.qty + delta;
                         return newQty > 0 ? { ...item, qty: newQty } : item;
@@ -1022,11 +1269,16 @@
             };
 
             const handleSubmitOrder = () => {
-                if (cart.length === 0) return alert('กรุณาเลือกสินค้า');
+                if (cart.length === 0) return notify('กรุณาเลือกสินค้าก่อนสั่งซื้อ', 'error');
                 setSubmitting(true);
-                const orderData = { 
-                    memberId: memberId || 'Guest', 
-                    memberName, phoneNumber, address, slipBase64: slipImage, cart, total: totalAmount 
+                const orderData = {
+                    memberId: memberId || 'Guest',
+                    memberName: memberName.trim(),
+                    phoneNumber: phoneNumber.trim(),
+                    address: address.trim(),
+                    slipBase64: slipImage,
+                    cart,
+                    total: totalAmount
                 };
 
                 if (API_URL !== "วาง_URL_WEB_APP_ตรงนี้") {
@@ -1038,51 +1290,80 @@
                     .then(res => {
                         if (res.status === 'success') {
                             setOrderId(res.orderId);
-                            setCart([]); setMemberName(''); setPhoneNumber(''); setAddress(''); setSlipImage(null);
-                            setIsSuccess(true); setIsCartOpen(false);
-                        } else { 
-                            alert('Error: ' + (res.error || res.message)); 
+                            setCart([]);
+                            setMemberName('');
+                            setPhoneNumber('');
+                            setAddress('');
+                            setSlipImage(null);
+                            setCheckoutStep('cart');
+                            setIsSuccess(true);
+                            setIsCartOpen(false);
+                        } else {
+                            notify('เกิดข้อผิดพลาด: ' + (res.error || res.message), 'error');
                         }
                         setSubmitting(false);
                     })
-                    .catch(err => {
-                        alert('ไม่สามารถติดต่อเซิร์ฟเวอร์ได้ ลองใหม่อีกครั้ง'); 
-                        setSubmitting(false); 
+                    .catch(() => {
+                        notify('ไม่สามารถติดต่อเซิร์ฟเวอร์ได้ กรุณาลองใหม่อีกครั้ง', 'error');
+                        setSubmitting(false);
                     });
                 } else {
                     setTimeout(() => {
-                        setOrderId('TEST-ORDER'); setIsSuccess(true); setIsCartOpen(false); setSubmitting(false);
-                    }, 1500);
+                        setOrderId('ORD-000001');
+                        setIsSuccess(true);
+                        setIsCartOpen(false);
+                        setSubmitting(false);
+                    }, 1000);
                 }
             };
 
+            // ==================== SUCCESS RECEIPT PAGE ====================
             if (isSuccess) {
                 return html`
-                    <div className="success-bg">
-                        <div className="success-card">
-                            <i className="fas fa-check-circle success-icon"></i>
-                            <h2 className="text-2xl font-extrabold text-green-800 mb-2">สั่งซื้อสำเร็จ! 🎉</h2>
-                            <p className="text-gray-500 mb-3 text-sm">ขอบคุณที่สั่งซื้อกับเรา</p>
-                            <div className="bg-green-50 border-2 border-green-200 rounded-2xl p-3 mb-4">
-                                <p className="text-xs text-gray-400 mb-1">รหัสคำสั่งซื้อ</p>
+                    <div className="min-h-screen flex items-center justify-center p-4" style=${{ backgroundColor: 'var(--bg-page)' }}>
+                        <div className="bg-white rounded-2xl border p-6 sm:p-8 max-w-md w-full text-center shadow-sm" style=${{ borderColor: 'var(--border)' }}>
+                            <img src=${COOP_LOGO} alt="โลโก้สหกรณ์การเกษตรชุมพลบุรี จำกัด" className="w-16 h-16 mx-auto object-contain mb-3" onError=${(e) => e.target.style.display = 'none'} />
+                            <div className="w-12 h-12 rounded-full mx-auto mb-3 flex items-center justify-center" style=${{ backgroundColor: 'var(--brand-soft)', color: 'var(--brand)' }}>
+                                <i className="fas fa-check text-xl"></i>
+                            </div>
+                            <h2 className="font-display text-2xl font-bold text-gray-900">ได้รับคำสั่งซื้อเรียบร้อยแล้ว</h2>
+                            <p className="text-sm text-gray-600 mt-1">ขอบพระคุณที่อุดหนุน สหกรณ์การเกษตรชุมพลบุรี จำกัด</p>
+
+                            <div className="rounded-xl p-4 my-5 border" style=${{ backgroundColor: 'var(--brand-soft)', borderColor: '#C5DDD1' }}>
+                                <p className="text-xs text-gray-600 mb-1">รหัสคำสั่งซื้อของคุณ</p>
                                 <div className="flex items-center justify-center gap-2">
-                                    <p className="text-lg font-extrabold text-green-800 tracking-wide">${orderId}</p>
+                                    <span className="font-mono text-xl font-bold tracking-wider" style=${{ color: 'var(--brand)' }}>${orderId}</span>
                                     <button
+                                        type="button"
                                         onClick=${() => copyTextSafe(orderId, () => { setCopiedOrderId(true); setTimeout(() => setCopiedOrderId(false), 2000); })}
-                                        className="px-2.5 py-1 rounded-lg bg-white border border-green-300 text-green-700 text-xs font-bold cursor-pointer"
+                                        className="px-2.5 py-1 rounded-md bg-white border text-xs font-semibold cursor-pointer"
+                                        style=${{ borderColor: '#B8D4C7', color: 'var(--brand)' }}
                                     >
                                         <i className=${`fas ${copiedOrderId ? 'fa-check' : 'fa-copy'} mr-1`}></i>
                                         ${copiedOrderId ? 'คัดลอกแล้ว' : 'คัดลอก'}
                                     </button>
                                 </div>
                             </div>
-                            <p className="text-xs text-gray-500 mb-5">สามารถนำเบอร์โทรศัพท์หรือรหัสคำสั่งซื้อนี้มาตรวจสอบสถานะและเลขพัสดุได้ที่ปุ่ม "เช็คพัสดุ" ด้านบน</p>
-                            <div className="flex flex-col sm:flex-row gap-2 justify-center">
-                                <button onClick=${() => { setIsSuccess(false); setTrackInitialQuery(orderId); setIsTrackOpen(true); }} className="btn-back" style=${{ background: '#0f766e' }}>
-                                    <i className="fas fa-shipping-fast mr-2"></i>เช็คสถานะคำสั่งซื้อ
+
+                            <p className="text-xs text-gray-500 leading-relaxed mb-5">
+                                เจ้าหน้าที่จะตรวจสอบยอดโอนและจัดส่งทางไปรษณีย์ไทย สามารถนำเบอร์โทรศัพท์หรือรหัสนี้มาเช็คเลขพัสดุได้ที่ปุ่ม "เช็คพัสดุ" บนหน้าเว็บตลอด 24 ชม.
+                            </p>
+
+                            <div className="flex flex-col sm:flex-row gap-2.5">
+                                <button
+                                    type="button"
+                                    onClick=${() => { setIsSuccess(false); setTrackInitialQuery(orderId); setIsTrackOpen(true); }}
+                                    className="btn-primary flex-1"
+                                >
+                                    <i className="fas fa-truck"></i> เช็คสถานะคำสั่งซื้อ
                                 </button>
-                                <button onClick=${() => setIsSuccess(false)} className="btn-back">
-                                    <i className="fas fa-home mr-2"></i>กลับหน้าหลัก
+                                <button
+                                    type="button"
+                                    onClick=${() => setIsSuccess(false)}
+                                    className="px-5 py-3 rounded-xl border font-display font-semibold text-sm bg-white cursor-pointer hover:bg-gray-50"
+                                    style=${{ borderColor: 'var(--border-strong)', color: 'var(--ink)' }}
+                                >
+                                    กลับหน้าร้าน
                                 </button>
                             </div>
                         </div>
@@ -1091,37 +1372,93 @@
             }
 
             return html`
-                <div className="min-h-screen flex flex-col" style=${{ paddingBottom: cartCount > 0 ? '5rem' : '0' }}>
-                    
+                <div className="min-h-screen flex flex-col" style=${{ paddingBottom: cartCount > 0 ? '4.5rem' : '0' }}>
+                    <!-- Toast Notification -->
                     ${toast.show && html`
-                        <div className="toast-wrap fade-in">
-                            <div className="toast-err">
-                                <i className="fas fa-exclamation-circle text-lg"></i> ${toast.message}
+                        <div className="toast-wrap">
+                            <div className="px-4 py-2.5 rounded-xl text-white text-sm font-semibold shadow-lg flex items-center gap-2" style=${{ backgroundColor: toast.type === 'success' ? 'var(--brand)' : '#B91C1C' }}>
+                                <i className=${`fas ${toast.type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}`}></i>
+                                <span>${toast.message}</span>
                             </div>
                         </div>
                     `}
 
-                    <header className="app-header sticky top-0 z-20">
-                        <div className="max-w-7xl mx-auto px-4 lg:px-6 py-3.5 flex justify-between items-center">
+                    <!-- Top Institutional Utility Strip -->
+                    <div className="top-bar">
+                        <div className="max-w-7xl mx-auto px-4 lg:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
                             <div className="flex items-center gap-3">
-                                <div className="logo-ring w-11 h-11 flex items-center justify-center text-white">
-                                    <i className="fas fa-seedling text-xl"></i>
-                                </div>
+                                <span><i className="fas fa-map-marker-alt mr-1 opacity-80"></i>อ.ชุมพลบุรี จ.สุรินทร์</span>
+                                <span className="hidden sm:inline opacity-40">|</span>
+                                <span className="hidden sm:inline"><i className="fas fa-tag mr-1 opacity-80"></i>สั่งตรงจากสหกรณ์ฯ ราคาถูกกว่าซื้อผ่านแอปอื่น</span>
+                            </div>
+                            <a href=${`tel:${COOP_PHONE}`} className="text-white/95 hover:text-white font-semibold no-underline flex items-center gap-1" style=${{ textDecoration: 'none' }}>
+                                <i className="fas fa-phone-alt text-[11px]"></i> โทร. ${COOP_PHONE}
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Clean White Sticky Header -->
+                    <header className="site-header sticky top-0 z-30">
+                        <div className="max-w-7xl mx-auto px-4 lg:px-6 py-3 flex items-center justify-between gap-4">
+                            <!-- Real Co-op Logo & Brand -->
+                            <a href="#" onClick=${(e) => { e.preventDefault(); setCategoryFilter('ทั้งหมด'); setSearchQuery(''); }} className="flex items-center gap-2.5 sm:gap-3 no-underline flex-shrink-0" style=${{ textDecoration: 'none' }}>
+                                <img
+                                    src=${COOP_LOGO}
+                                    alt="สหกรณ์การเกษตรชุมพลบุรี จำกัด"
+                                    className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl object-contain bg-white border p-0.5 flex-shrink-0"
+                                    style=${{ borderColor: 'var(--border)' }}
+                                    onError=${(e) => { e.target.style.display = 'none'; }}
+                                />
                                 <div>
-                                    <h1 className="text-xl font-extrabold text-white leading-tight">สหกรณ์การเกษตร</h1>
-                                    <span className="text-xs text-green-200 font-medium">ชุมพลบุรี จำกัด · ระบบสั่งสินค้าออนไลน์</span>
+                                    <h1 className="font-display text-base sm:text-lg font-bold leading-tight" style=${{ color: 'var(--brand)' }}>
+                                        สหกรณ์การเกษตรชุมพลบุรี จำกัด
+                                    </h1>
+                                    <p className="text-[11px] sm:text-xs font-medium" style=${{ color: 'var(--muted)' }}>
+                                        ร้านค้าออนไลน์อย่างเป็นทางการ · ข้าวหอมมะลิสุรินทร์และสินค้าเกษตร
+                                    </p>
+                                </div>
+                            </a>
+
+                            <!-- Integrated Search (Desktop) -->
+                            <div className="hidden lg:block flex-grow max-w-md">
+                                <div className="search-wrap">
+                                    <i className="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm pointer-events-none"></i>
+                                    <input
+                                        type="text"
+                                        placeholder="ค้นหาสินค้า เช่น ข้าวหอมมะลิ 5 กก., ปุ๋ย..."
+                                        value=${searchQuery}
+                                        onChange=${(e) => setSearchQuery(e.target.value)}
+                                    />
+                                    ${searchQuery && html`
+                                        <button type="button" onClick=${() => setSearchQuery('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 bg-transparent border-none cursor-pointer">
+                                            <i className="fas fa-times-circle"></i>
+                                        </button>
+                                    `}
                                 </div>
                             </div>
-                            <div className="flex items-center gap-2">
-                                <button onClick=${() => { setTrackInitialQuery(''); setIsTrackOpen(true); }} className="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full text-white font-semibold text-xs sm:text-sm cursor-pointer transition-all hover:bg-white/25" style=${{ fontFamily:"'Sarabun',sans-serif", background:'rgba(255,255,255,0.18)', backdropFilter:'blur(4px)', border:'1.5px solid rgba(255,255,255,0.35)' }}>
-                                    <i className="fas fa-shipping-fast"></i>
+
+                            <!-- Action Buttons -->
+                            <div className="flex items-center gap-2 flex-shrink-0">
+                                <button
+                                    type="button"
+                                    onClick=${() => { setTrackInitialQuery(''); setIsTrackOpen(true); }}
+                                    className="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg border font-display font-semibold text-xs sm:text-sm cursor-pointer bg-white hover:bg-gray-50 transition-colors"
+                                    style=${{ borderColor: 'var(--border-strong)', color: 'var(--ink)' }}
+                                >
+                                    <i className="fas fa-truck" style=${{ color: 'var(--brand)' }}></i>
                                     <span>เช็คพัสดุ</span>
                                 </button>
-                                <button onClick=${() => setIsCartOpen(true)} className="lg:hidden relative flex items-center gap-2 px-3.5 py-2 rounded-full text-white border border-white/30 font-semibold text-xs sm:text-sm cursor-pointer" style=${{ fontFamily:"'Sarabun',sans-serif", background:'rgba(255,255,255,0.18)', backdropFilter:'blur(4px)', border:'1.5px solid rgba(255,255,255,0.3)' }}>
-                                    <i className="fas fa-shopping-cart"></i>
-                                    ตะกร้า
-                                    ${cart.length > 0 && html`
-                                        <span className="bg-red-500 text-white text-[11px] min-w-[1.2rem] h-5 flex items-center justify-center rounded-full font-extrabold px-1.5 border-2 border-white" style=${{ animation:'badgePulse 1.8s ease-in-out infinite' }}>
+
+                                <button
+                                    type="button"
+                                    onClick=${() => setIsCartOpen(true)}
+                                    className="lg:hidden relative flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-display font-semibold text-xs sm:text-sm cursor-pointer border-none text-white"
+                                    style=${{ backgroundColor: 'var(--brand)' }}
+                                >
+                                    <i className="fas fa-shopping-basket"></i>
+                                    <span>ตะกร้า</span>
+                                    ${cartCount > 0 && html`
+                                        <span className="ml-0.5 px-1.5 py-0.2 rounded-md text-[11px] font-bold" style=${{ backgroundColor: '#F2C97D', color: '#1F2421' }}>
                                             ${cartCount}
                                         </span>
                                     `}
@@ -1130,161 +1467,310 @@
                         </div>
                     </header>
 
-                    <div className="flex-grow">
-                        <div className="max-w-7xl mx-auto px-4 lg:px-6 py-6">
+                    <!-- Main Content -->
+                    <main className="flex-grow">
+                        <div className="max-w-7xl mx-auto px-4 lg:px-6 py-5 space-y-5">
+
+                            <!-- Compact Editorial Storefront Banner -->
+                            <section className="coop-banner px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                                <div>
+                                    <span className="inline-block text-[11px] font-display font-semibold px-2.5 py-0.5 rounded mb-1.5" style=${{ backgroundColor: 'var(--gold-soft)', color: 'var(--gold)', border: '1px solid #EED9B3' }}>
+                                        สั่งซื้อตรงจากสหกรณ์ฯ — ไม่บวกค่าธรรมเนียมแพลตฟอร์ม
+                                    </span>
+                                    <h2 className="font-display text-base sm:text-lg font-bold text-gray-900">
+                                        ข้าวหอมมะลิแท้เมืองสุรินทร์และสินค้าเกษตร ราคาตรงจากสหกรณ์ฯ
+                                    </h2>
+                                </div>
+                                <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-gray-600 flex-shrink-0">
+                                    <span className="flex items-center gap-1.5"><i className="fas fa-check-circle" style=${{ color: 'var(--brand)' }}></i>ของแท้จากเกษตรกร</span>
+                                    <span className="flex items-center gap-1.5"><i className="fas fa-qrcode" style=${{ color: 'var(--brand)' }}></i>โอนตรงบัญชีสหกรณ์ฯ</span>
+                                    <span className="flex items-center gap-1.5"><i className="fas fa-shipping-fast" style=${{ color: 'var(--brand)' }}></i>ส่งไปรษณีย์ไทย เช็คเลขได้</span>
+                                </div>
+                            </section>
+
+                            <!-- Two-Column Storefront + Order Panel -->
                             <div className="flex flex-col lg:flex-row gap-6 items-start">
 
+                                <!-- LEFT: PRODUCT CATALOG (3/5) -->
                                 <div className="w-full lg:w-3/5 flex flex-col gap-4" style=${{ minWidth: 0 }}>
-
-                                    <div className="search-box">
-                                        <i className="fas fa-search s-icon"></i>
+                                    <!-- Mobile Search -->
+                                    <div className="lg:hidden search-wrap">
+                                        <i className="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm pointer-events-none"></i>
                                         <input
                                             type="text"
-                                            placeholder="ค้นหาสินค้า เช่น ข้าว, ปุ๋ย, ยา..."
+                                            placeholder="ค้นหาสินค้า เช่น ข้าวหอมมะลิ, ปุ๋ย..."
                                             value=${searchQuery}
                                             onChange=${(e) => setSearchQuery(e.target.value)}
                                         />
+                                        ${searchQuery && html`
+                                            <button type="button" onClick=${() => setSearchQuery('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 bg-transparent border-none cursor-pointer">
+                                                <i className="fas fa-times-circle"></i>
+                                            </button>
+                                        `}
                                     </div>
 
-                                    ${categories.length > 1 && html`
-                                        <div className="bg-white p-2.5 rounded-2xl shadow-sm border border-gray-100 overflow-x-auto flex gap-2">
-                                            ${categories.map(cat => html`
-                                                <button key=${cat} onClick=${() => setCategoryFilter(cat)}
-                                                    className=${`${categoryFilter === cat ? 'cat-active' : 'cat-inactive'} px-5 py-2 rounded-full text-sm font-semibold transition-all whitespace-nowrap cursor-pointer`}
-                                                    style=${{ fontFamily:"'Sarabun',sans-serif" }}>
-                                                    ${cat}
-                                                </button>
-                                            `)}
-                                        </div>
-                                    `}
+                                    <!-- Category Bar + Out-of-Stock Filter -->
+                                    <div className="flex flex-wrap items-center justify-between gap-2.5">
+                                        ${categories.length > 1 && html`
+                                            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 max-w-full">
+                                                ${categories.map(cat => html`
+                                                    <button
+                                                        type="button"
+                                                        key=${cat}
+                                                        onClick=${() => setCategoryFilter(cat)}
+                                                        className=${`cat-pill ${categoryFilter === cat ? 'cat-pill-active' : ''}`}
+                                                    >
+                                                        ${cat}
+                                                        <span className="ml-1 text-[11px] opacity-75">(${categoryCounts[cat] || 0})</span>
+                                                    </button>
+                                                `)}
+                                            </div>
+                                        `}
 
+                                        ${outOfStockCount > 0 && html`
+                                            <label className="inline-flex items-center gap-1.5 text-xs text-gray-600 cursor-pointer select-none ml-auto">
+                                                <input
+                                                    type="checkbox"
+                                                    checked=${hideOutOfStock}
+                                                    onChange=${(e) => setHideOutOfStock(e.target.checked)}
+                                                    className="w-3.5 h-3.5 accent-emerald-800 cursor-pointer"
+                                                />
+                                                <span>ซ่อนสินค้าหมด (${outOfStockCount})</span>
+                                            </label>
+                                        `}
+                                    </div>
+
+                                    <!-- Product Grid -->
                                     ${loading ? html`
-                                        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
-                                            ${[1,2,3,4,5,6].map(i => html`
-                                                <div key=${i} className="rounded-2xl overflow-hidden border border-gray-100 bg-white">
-                                                    <div className="skeleton h-40 rounded-none"></div>
-                                                    <div className="p-3 space-y-2.5">
-                                                        <div className="skeleton h-3.5 w-4/5"></div>
-                                                        <div className="skeleton h-3 w-1/2"></div>
-                                                        <div className="skeleton h-5 w-1/3 ml-auto mt-1"></div>
-                                                    </div>
+                                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+                                            ${[1, 2, 3, 4, 5, 6].map(i => html`
+                                                <div key=${i} className="prod-card p-3 space-y-2.5">
+                                                    <div className="skeleton aspect-square w-full"></div>
+                                                    <div className="skeleton h-4 w-4/5"></div>
+                                                    <div className="skeleton h-3 w-1/2"></div>
+                                                    <div className="skeleton h-9 w-full mt-2"></div>
                                                 </div>
                                             `)}
                                         </div>
                                     ` : filteredProducts.length === 0 ? html`
-                                        <div className="text-center py-16 text-gray-400 fade-in">
-                                            <i className="fas fa-search text-5xl text-gray-200 mb-4 block"></i>
-                                            <p className="font-semibold text-gray-500">ไม่พบสินค้าที่ค้นหา</p>
-                                            <p className="text-sm text-gray-400 mt-1">ลองค้นหาด้วยคำอื่น หรือเลือกหมวดหมู่อื่น</p>
+                                        <div className="bg-white rounded-xl border py-14 px-4 text-center" style=${{ borderColor: 'var(--border)' }}>
+                                            <i className="fas fa-search text-3xl text-gray-300 mb-3 block"></i>
+                                            <p className="font-display font-semibold text-gray-700">ไม่พบสินค้าที่ค้นหา</p>
+                                            <p className="text-sm text-gray-500 mt-1">ลองเปลี่ยนคำค้นหา หรือเลือกหมวดหมู่ "ทั้งหมด"</p>
                                         </div>
                                     ` : html`
-                                        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
+                                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
                                             ${filteredProducts.map(product => {
                                                 const isOutOfStock = product.status === 'สินค้าหมด' || product.stock <= 0;
+                                                const inCartQty = cartQtyMap[product.id] || 0;
                                                 return html`
-                                                    <div key=${product.id} onClick=${() => !isOutOfStock && addToCart(product)}
-                                                        className=${`product-card bg-white rounded-2xl border overflow-hidden fade-in ${isOutOfStock ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'}`}>
-                                                        <div className="relative overflow-hidden" style=${{ height:'160px', background:'#f8fafc' }}>
-                                                            <img src=${product.image} className=${`card-img ${isOutOfStock ? 'grayscale' : ''}`} onError=${(e)=>e.target.src='https://placehold.co/400'} />
-                                                            ${isOutOfStock ? html`
-                                                                <div className="absolute inset-0 bg-black/55 flex items-center justify-center z-10">
-                                                                    <span className="bg-red-600 text-white px-3.5 py-1.5 rounded-full text-xs font-bold border-2 border-white/50">สินค้าหมด</span>
-                                                                </div>
-                                                            ` : html`
-                                                                <div className="card-overlay z-10">
-                                                                    <div className="card-overlay-btn">
-                                                                        <i className="fas fa-plus" style=${{fontSize:'0.7rem'}}></i> เพิ่มลงตะกร้า
-                                                                    </div>
-                                                                </div>
+                                                    <article key=${product.id} className=${`prod-card ${isOutOfStock ? 'opacity-80' : ''}`}>
+                                                        <!-- Product Image (1:1 contain — never crops rice bags) -->
+                                                        <div
+                                                            className="prod-img-box cursor-pointer"
+                                                            onClick=${() => setSelectedProduct(product)}
+                                                            title="คลิกเพื่อดูรูปใหญ่และรายละเอียด"
+                                                        >
+                                                            <img
+                                                                src=${product.image}
+                                                                alt=${product.name}
+                                                                className=${`prod-img ${isOutOfStock ? 'grayscale' : ''}`}
+                                                                loading="lazy"
+                                                                onError=${(e) => e.target.src = 'https://placehold.co/400x400/f4f1ea/616b65?text=Co-op'}
+                                                            />
+                                                            ${isOutOfStock && html`
+                                                                <span className="absolute top-2 left-2 bg-gray-800/85 text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-md">
+                                                                    สินค้าหมด
+                                                                </span>
+                                                            `}
+                                                            ${!isOutOfStock && product.category === 'ข้าวสาร' && html`
+                                                                <span className="absolute top-2 left-2 text-[10px] font-display font-semibold px-2 py-0.5 rounded" style=${{ backgroundColor: 'var(--gold-soft)', color: 'var(--gold)', border: '1px solid #EED9B3' }}>
+                                                                    แนะนำ
+                                                                </span>
+                                                            `}
+                                                            ${inCartQty > 0 && html`
+                                                                <span className="absolute top-2 right-2 text-white text-[11px] font-display font-bold px-2 py-0.5 rounded-md" style=${{ backgroundColor: 'var(--brand)' }}>
+                                                                    ในตะกร้า ${inCartQty}
+                                                                </span>
                                                             `}
                                                         </div>
-                                                        <div className="p-3">
-                                                            <h3 className="text-sm font-bold text-gray-800 line-clamp-2 h-10 leading-5">${product.name}</h3>
-                                                            <div className="flex justify-between items-end mt-2">
-                                                                <div className="flex flex-col gap-1">
-                                                                    <span className="text-xs text-gray-400">${product.unit}</span>
-                                                                    ${!isOutOfStock ? html`
-                                                                        <span className="text-[10px] text-green-700 bg-green-50 border border-green-100 px-1.5 py-0.5 rounded-full w-max font-semibold">
-                                                                            <i className="fas fa-box-open mr-0.5" style=${{fontSize:'0.55rem'}}></i>เหลือ ${product.stock}
-                                                                        </span>
+
+                                                        <!-- Card Body -->
+                                                        <div className="p-3 flex flex-col flex-grow">
+                                                            <div className="cursor-pointer flex-grow" onClick=${() => setSelectedProduct(product)}>
+                                                                <p className="text-[11px] text-gray-500 mb-0.5">${product.category}</p>
+                                                                <h3 className="text-sm font-bold text-gray-900 line-clamp-2 leading-snug min-h-[2.5rem]">
+                                                                    ${product.name}
+                                                                </h3>
+
+                                                                <div className="flex items-baseline justify-between gap-1 mt-2">
+                                                                    ${isOutOfStock && product.price <= 0 ? html`
+                                                                        <span className="text-xs font-semibold text-gray-400">หมดชั่วคราว</span>
                                                                     ` : html`
-                                                                        <span className="text-[10px] text-red-400 bg-red-50 border border-red-100 px-1.5 py-0.5 rounded-full w-max font-semibold">หมดชั่วคราว</span>
+                                                                        <div>
+                                                                            <span className="font-display text-lg font-bold" style=${{ color: isOutOfStock ? '#9CA3AF' : 'var(--brand)' }}>
+                                                                                ฿${product.price.toLocaleString()}
+                                                                            </span>
+                                                                            <span className="text-[11px] text-gray-500 ml-1">/ ${product.unit}</span>
+                                                                        </div>
                                                                     `}
                                                                 </div>
-                                                                <div className="price-grad">฿${product.price.toLocaleString()}</div>
+
+                                                                <p className="text-[11px] mt-1 mb-2.5" style=${{ color: isOutOfStock ? '#B91C1C' : 'var(--muted)' }}>
+                                                                    ${isOutOfStock ? 'สินค้าหมดชั่วคราว' : `คงเหลือ ${product.stock.toLocaleString()} ${product.unit}`}
+                                                                </p>
                                                             </div>
+
+                                                            <!-- Visible Action Control (Works on Mobile & Desktop) -->
+                                                            ${isOutOfStock ? html`
+                                                                <button
+                                                                    type="button"
+                                                                    disabled
+                                                                    className="w-full min-h-[38px] rounded-lg border text-xs font-semibold cursor-not-allowed"
+                                                                    style=${{ borderColor: 'var(--border)', backgroundColor: '#F5F4F0', color: '#9CA3AF' }}
+                                                                >
+                                                                    หมดชั่วคราว
+                                                                </button>
+                                                            ` : inCartQty > 0 ? html`
+                                                                <div className="card-stepper">
+                                                                    <button type="button" onClick=${() => inCartQty === 1 ? removeFromCart(product.id) : updateQty(product.id, -1)} aria-label="ลดจำนวน">
+                                                                        <i className="fas fa-minus"></i>
+                                                                    </button>
+                                                                    <span className="font-display text-sm font-bold">${inCartQty}</span>
+                                                                    <button type="button" onClick=${() => updateQty(product.id, 1)} disabled=${inCartQty >= product.stock} aria-label="เพิ่มจำนวน">
+                                                                        <i className="fas fa-plus"></i>
+                                                                    </button>
+                                                                </div>
+                                                            ` : html`
+                                                                <button type="button" onClick=${() => addToCart(product)} className="btn-add-card">
+                                                                    <i className="fas fa-plus text-[11px]"></i> เพิ่มลงตะกร้า
+                                                                </button>
+                                                            `}
                                                         </div>
-                                                    </div>
+                                                    </article>
                                                 `;
                                             })}
                                         </div>
                                     `}
                                 </div>
 
-                                <div className="hidden lg:block lg:w-2/5 sticky top-24 h-[calc(100vh-8rem)]">
+                                <!-- RIGHT: STICKY DESKTOP ORDER PANEL (2/5) -->
+                                <aside className="hidden lg:block lg:w-2/5 sticky top-24 h-[calc(100vh-7.5rem)]">
                                     <${CartContent}
-                                        cart=${cart} 
-                                        updateQty=${updateQty} 
-                                        removeFromCart=${removeFromCart} 
-                                        memberId=${memberId} setMemberId=${setMemberId} 
-                                        memberName=${memberName} setMemberName=${setMemberName} 
-                                        phoneNumber=${phoneNumber} setPhoneNumber=${setPhoneNumber} 
-                                        address=${address} setAddress=${setAddress} 
-                                        slipImage=${slipImage} setSlipImage=${setSlipImage} 
+                                        cart=${cart}
+                                        updateQty=${updateQty}
+                                        removeFromCart=${removeFromCart}
+                                        memberId=${memberId} setMemberId=${setMemberId}
+                                        memberName=${memberName} setMemberName=${setMemberName}
+                                        phoneNumber=${phoneNumber} setPhoneNumber=${setPhoneNumber}
+                                        address=${address} setAddress=${setAddress}
+                                        slipImage=${slipImage} setSlipImage=${setSlipImage}
                                         subTotal=${subTotal}
                                         shippingCost=${shippingCost}
                                         totalWeight=${totalWeight}
                                         totalAmount=${totalAmount}
-                                        handleSubmitOrder=${handleSubmitOrder} 
-                                        submitting=${submitting} 
+                                        handleSubmitOrder=${handleSubmitOrder}
+                                        submitting=${submitting}
+                                        checkoutStep=${checkoutStep}
+                                        setCheckoutStep=${setCheckoutStep}
+                                        notify=${notify}
                                     />
-                                </div>
+                                </aside>
                             </div>
                         </div>
-                    </div>
+                    </main>
 
-                    <footer className="app-footer hidden lg:block">
-                        <p className="font-semibold text-white/90 mb-0.5">🌾 สหกรณ์การเกษตรชุมพลบุรี จำกัด</p>
-                        <p>ระบบสั่งซื้อสินค้าออนไลน์ · สอบถามเพิ่มเติมติดต่อเจ้าหน้าที่สหกรณ์</p>
+                    <!-- Trust Footer (Visible on All Devices) -->
+                    <footer className="site-footer mt-10">
+                        <div className="max-w-7xl mx-auto px-4 lg:px-6 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+                            <div className="flex items-start gap-3">
+                                <img
+                                    src=${COOP_LOGO}
+                                    alt="สหกรณ์การเกษตรชุมพลบุรี จำกัด"
+                                    className="w-12 h-12 rounded-xl bg-white p-1 object-contain flex-shrink-0"
+                                    onError=${(e) => e.target.style.display = 'none'}
+                                />
+                                <div>
+                                    <h3 className="font-display font-bold text-white text-base">สหกรณ์การเกษตรชุมพลบุรี จำกัด</h3>
+                                    <p className="text-xs text-white/75 mt-1 leading-relaxed">${COOP_ADDRESS}</p>
+                                </div>
+                            </div>
+
+                            <div className="text-xs space-y-1.5">
+                                <p className="font-display font-semibold text-white text-sm mb-2">อัตราค่าจัดส่งไปรษณีย์ไทย</p>
+                                <p className="text-white/80">• น้ำหนักรวม 1 – 5 กก. : <strong>40 บาท</strong></p>
+                                <p className="text-white/80">• น้ำหนักรวม 6 – 39 กก. : <strong>150 บาท</strong></p>
+                                <p className="text-white/80">• น้ำหนักรวม 40 กก. ขึ้นไป : <strong>400 บาท</strong></p>
+                            </div>
+
+                            <div className="text-xs space-y-2">
+                                <p className="font-display font-semibold text-white text-sm mb-2">ติดต่อและบริการลูกค้า</p>
+                                <p className="text-white/85">
+                                    <i className="fas fa-phone-alt mr-1.5"></i>
+                                    โทรสอบถามเจ้าหน้าที่: <a href=${`tel:${COOP_PHONE}`} className="text-white font-bold underline">${COOP_PHONE}</a>
+                                </p>
+                                <button
+                                    type="button"
+                                    onClick=${() => { setTrackInitialQuery(''); setIsTrackOpen(true); }}
+                                    className="mt-1 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold border border-white/25 cursor-pointer"
+                                >
+                                    <i className="fas fa-truck"></i> ตรวจสอบสถานะและเลขพัสดุ
+                                </button>
+                            </div>
+                        </div>
+                        <div className="border-t border-white/10 py-3 px-4 text-center text-[11px] text-white/60">
+                            © สหกรณ์การเกษตรชุมพลบุรี จำกัด · ระบบสั่งซื้อสินค้าออนไลน์โดยตรงจากสหกรณ์
+                        </div>
                     </footer>
 
+                    <!-- Mobile Bottom Sheet Cart -->
                     ${isCartOpen && html`
-                        <!-- Backdrop -->
                         <div className="sheet-backdrop lg:hidden" onClick=${() => setIsCartOpen(false)}></div>
-                        <!-- Bottom-sheet drawer -->
                         <div className="sheet-drawer lg:hidden">
-                            <div className="sheet-handle"></div>
-                            <div className="sheet-header">
-                                <h2 className="text-base font-extrabold flex items-center gap-2 text-gray-800">
-                                    <i className="fas fa-shopping-basket text-green-600"></i>
-                                    ตะกร้าสินค้า
-                                    <span className="bg-green-100 text-green-700 text-xs px-2.5 py-0.5 rounded-full font-bold">${cart.reduce((s,i)=>s+i.qty,0)} รายการ</span>
-                                </h2>
-                                <button onClick=${() => setIsCartOpen(false)} className="sheet-close-btn">
+                            <div className="w-10 h-1 rounded-full bg-gray-300 mx-auto mt-2.5 mb-1 flex-shrink-0"></div>
+                            <div className="px-4 py-2 flex items-center justify-between border-b flex-shrink-0" style=${{ borderColor: 'var(--border)' }}>
+                                <span className="font-display font-bold text-sm text-gray-800">ตะกร้าและการชำระเงิน</span>
+                                <button type="button" onClick=${() => setIsCartOpen(false)} className="w-8 h-8 rounded-full bg-gray-100 text-gray-600 border-none cursor-pointer flex items-center justify-center">
                                     <i className="fas fa-times"></i>
                                 </button>
                             </div>
-                            <div className="sheet-body">
-                                <${CartContent} 
-                                    cart=${cart} 
-                                    updateQty=${updateQty} 
-                                    removeFromCart=${removeFromCart} 
-                                    memberId=${memberId} setMemberId=${setMemberId} 
-                                    memberName=${memberName} setMemberName=${setMemberName} 
-                                    phoneNumber=${phoneNumber} setPhoneNumber=${setPhoneNumber} 
-                                    address=${address} setAddress=${setAddress} 
-                                    slipImage=${slipImage} setSlipImage=${setSlipImage} 
+                            <div className="flex-grow min-h-0 overflow-hidden flex flex-col">
+                                <${CartContent}
+                                    cart=${cart}
+                                    updateQty=${updateQty}
+                                    removeFromCart=${removeFromCart}
+                                    memberId=${memberId} setMemberId=${setMemberId}
+                                    memberName=${memberName} setMemberName=${setMemberName}
+                                    phoneNumber=${phoneNumber} setPhoneNumber=${setPhoneNumber}
+                                    address=${address} setAddress=${setAddress}
+                                    slipImage=${slipImage} setSlipImage=${setSlipImage}
                                     subTotal=${subTotal}
                                     shippingCost=${shippingCost}
                                     totalWeight=${totalWeight}
                                     totalAmount=${totalAmount}
-                                    handleSubmitOrder=${handleSubmitOrder} 
-                                    submitting=${submitting} 
+                                    handleSubmitOrder=${handleSubmitOrder}
+                                    submitting=${submitting}
+                                    checkoutStep=${checkoutStep}
+                                    setCheckoutStep=${setCheckoutStep}
+                                    notify=${notify}
                                 />
                             </div>
                         </div>
                     `}
 
+                    <!-- Product Quick View Modal -->
+                    ${selectedProduct && html`
+                        <${ProductDetailModal}
+                            product=${selectedProduct}
+                            cartQty=${cartQtyMap[selectedProduct.id] || 0}
+                            onAdd=${addToCart}
+                            onUpdateQty=${updateQty}
+                            onRemove=${removeFromCart}
+                            onClose=${() => setSelectedProduct(null)}
+                        />
+                    `}
+
+                    <!-- Order Tracking Modal -->
                     ${isTrackOpen && html`
                         <${TrackingModal}
                             initialQuery=${trackInitialQuery}
@@ -1292,19 +1778,24 @@
                         />
                     `}
 
-                    ${cartCount > 0 && html`
-                        <button onClick=${() => setIsCartOpen(true)} className="float-cart lg:hidden">
-                            <i className="fas fa-shopping-cart"></i>
-                            <span>ตะกร้าสินค้า</span>
-                            <span className="float-badge">${cartCount}</span>
-                            <span className="w-px h-4 bg-white/30 mx-0.5"></span>
-                            <span className="font-extrabold">฿${totalAmount.toLocaleString()}</span>
+                    <!-- Mobile Sticky Checkout Bar -->
+                    ${cartCount > 0 && !isCartOpen && html`
+                        <button type="button" onClick=${() => setIsCartOpen(true)} className="mobile-cart-bar lg:hidden">
+                            <div className="flex items-center gap-2.5">
+                                <span className="px-2 py-0.5 rounded-md font-display text-xs font-bold" style=${{ backgroundColor: '#F2C97D', color: '#1F2421' }}>
+                                    ${cartCount} ชิ้น
+                                </span>
+                                <span className="font-display font-semibold text-sm">ดูตะกร้า / สั่งซื้อ</span>
+                            </div>
+                            <span className="font-display font-bold text-base">
+                                ฿${totalAmount.toLocaleString()} <i className="fas fa-chevron-right text-xs ml-1 opacity-80"></i>
+                            </span>
                         </button>
                     `}
                 </div>
             `;
         }
-        
+
         const root = ReactDOM.createRoot(document.getElementById('root'));
         root.render(html`<${App} />`);
     </script>
